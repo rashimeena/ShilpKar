@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import '../../features/welcome/presentation/screens/welcome_screen.dart';
 import '../../features/aadhaar_auth/presentation/screens/aadhaar_auth_screen.dart';
+import '../../features/aadhaar_auth/presentation/screens/verification_success_screen.dart';
 import '../../features/voice_onboarding/presentation/screens/voice_onboarding_screen.dart';
 import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
 import '../../features/add_product/presentation/screens/add_product_screen.dart';
@@ -12,6 +13,7 @@ import '../../features/buyer_match/presentation/screens/buyer_match_screen.dart'
 abstract class AppRoutes {
   static const welcome = '/';
   static const aadhaarAuth = '/aadhaar-auth';
+  static const verificationSuccess = '/verification-success';
   static const voiceOnboarding = '/voice-onboarding';
   static const dashboard = '/dashboard';
   static const addProduct = '/add-product';
@@ -31,6 +33,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.aadhaarAuth,
       builder: (context, state) => const AadhaarAuthScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.verificationSuccess,
+      builder: (context, state) => const VerificationSuccessScreen(),
     ),
     GoRoute(
       path: AppRoutes.voiceOnboarding,
