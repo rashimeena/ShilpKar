@@ -13,7 +13,7 @@ class MockVoiceService implements VoiceService {
   Future<void> startListening({required String languageCode, required Function(String text) onResult}) async {
     // Simulated voice recognition for noisy haats with on-device VAD
     await Future.delayed(const Duration(seconds: 1));
-    onResult("Main mitti ke meenakari diye banata hoon");
+    onResult("I make handcrafted terracotta pottery and clay lamps");
   }
 
   @override

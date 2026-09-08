@@ -7,10 +7,21 @@ import '../providers/dashboard_provider.dart';
 class DashboardBottomNavBar extends ConsumerWidget {
   const DashboardBottomNavBar({super.key});
 
+  int _calculateActiveIndex(BuildContext context, int fallbackIndex) {
+    try {
+      final location = GoRouterState.of(context).matchedLocation;
+      if (location.startsWith('/catalog')) return 1;
+      if (location.startsWith('/smart-pricing')) return 3;
+      if (location.startsWith('/verification-success')) return 4;
+      if (location.startsWith('/dashboard')) return 0;
+    } catch (_) {}
+    return fallbackIndex;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(dashboardProvider);
-    final activeIndex = state.activeBottomTab;
+    final activeIndex = _calculateActiveIndex(context, state.activeBottomTab);
 
     return Container(
       height: 80,

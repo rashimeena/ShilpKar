@@ -18,7 +18,7 @@ class CatalogScreen extends ConsumerWidget {
       body: Column(
         children: [
           const WarliHeader(
-            title: 'Mera AI Catalog',
+            title: 'My AI Catalog',
             subtitle: 'Auto-cataloged with Llama 4 Maverick NLP',
           ),
           Expanded(

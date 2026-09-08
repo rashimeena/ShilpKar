@@ -4,6 +4,7 @@ import '../../features/aadhaar_auth/presentation/screens/aadhaar_auth_screen.dar
 import '../../features/aadhaar_auth/presentation/screens/verification_success_screen.dart';
 import '../../features/voice_onboarding/presentation/screens/voice_onboarding_screen.dart';
 import '../../features/dashboard/presentation/screens/dashboard_screen.dart';
+import '../../features/dashboard/presentation/screens/main_shell_screen.dart';
 import '../../features/add_product/presentation/screens/add_product_screen.dart';
 import '../../features/ai_studio/presentation/screens/ai_studio_screen.dart';
 import '../../features/catalog/presentation/screens/catalog_screen.dart';
@@ -26,6 +27,7 @@ abstract class AppRoutes {
 final appRouter = GoRouter(
   initialLocation: AppRoutes.welcome,
   routes: [
+    // Fullscreen / onboarding flows (no bottom bar)
     GoRoute(
       path: AppRoutes.welcome,
       builder: (context, state) => const WelcomeScreen(),
@@ -35,16 +37,8 @@ final appRouter = GoRouter(
       builder: (context, state) => const AadhaarAuthScreen(),
     ),
     GoRoute(
-      path: AppRoutes.verificationSuccess,
-      builder: (context, state) => const VerificationSuccessScreen(),
-    ),
-    GoRoute(
       path: AppRoutes.voiceOnboarding,
       builder: (context, state) => const VoiceOnboardingScreen(),
-    ),
-    GoRoute(
-      path: AppRoutes.dashboard,
-      builder: (context, state) => const DashboardScreen(),
     ),
     GoRoute(
       path: AppRoutes.addProduct,
@@ -54,17 +48,33 @@ final appRouter = GoRouter(
       path: AppRoutes.aiStudio,
       builder: (context, state) => const AiStudioScreen(),
     ),
-    GoRoute(
-      path: AppRoutes.catalog,
-      builder: (context, state) => const CatalogScreen(),
-    ),
-    GoRoute(
-      path: AppRoutes.smartPricing,
-      builder: (context, state) => const SmartPricingScreen(),
-    ),
-    GoRoute(
-      path: AppRoutes.buyerMatch,
-      builder: (context, state) => const BuyerMatchScreen(),
+
+    // Persistent bottom navigation tabs hosted within MainShellScreen
+    ShellRoute(
+      builder: (context, state, child) => MainShellScreen(child: child),
+      routes: [
+        GoRoute(
+          path: AppRoutes.dashboard,
+          builder: (context, state) => const DashboardScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.catalog,
+          builder: (context, state) => const CatalogScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.smartPricing,
+          builder: (context, state) => const SmartPricingScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.verificationSuccess,
+          builder: (context, state) => const VerificationSuccessScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.buyerMatch,
+          builder: (context, state) => const BuyerMatchScreen(),
+        ),
+      ],
     ),
   ],
 );
+

@@ -19,8 +19,8 @@ class VoiceOnboardingScreen extends ConsumerWidget {
       body: Column(
         children: [
           const WarliHeader(
-            title: 'Aap Kya Banate Hain?',
-            subtitle: 'Bolke Apni Kala ke baare mein bataayein',
+            title: 'What Do You Create?',
+            subtitle: 'Speak to describe your craft and art form',
           ),
           Expanded(
             child: Padding(
@@ -57,7 +57,7 @@ class VoiceOnboardingScreen extends ConsumerWidget {
                   ],
                   const Spacer(),
                   CustomButton(
-                    label: 'Dashboard Par Jayein / डैशबोर्ड पर जाएं',
+                    label: 'Go to Dashboard',
                     onPressed: () {
                       context.go('/dashboard');
                     },

@@ -48,7 +48,7 @@ class AadhaarActionsSection extends ConsumerWidget {
                         child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.surfaceWhite),
                       ),
                       SizedBox(width: 10),
-                      Text('Verifying... / सत्यापन जारी है', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                      Text('Verifying...', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                     ],
                   )
                 : Row(

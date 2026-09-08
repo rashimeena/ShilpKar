@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 
 import '../providers/dashboard_provider.dart';
-import '../widgets/dashboard_bottom_nav_bar.dart';
 import '../widgets/dashboard_greeting_bar.dart';
 import '../widgets/dashboard_hero_voice_card.dart';
 import '../widgets/dashboard_marketplaces_section.dart';
@@ -57,7 +56,6 @@ class DashboardScreen extends ConsumerWidget {
           ),
         ),
       ),
-      bottomNavigationBar: const DashboardBottomNavBar(),
     );
   }
 }

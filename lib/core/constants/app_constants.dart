@@ -1,7 +1,7 @@
 /// App-wide constants for शिल्पkaar (Voice-First Artisan OS)
 abstract class AppConstants {
-  static const String appName = 'शिल्पkaar';
-  static const String appTagline = 'Bolke Becho - Apni Kala ko Digital Banao';
+  static const String appName = 'ShilpKaar';
+  static const String appTagline = 'Sell with Voice - Take your art digital';
 
   // UX Rules for Low Digital Literacy (44px+ minimum touch target)
   static const double minTouchTargetSize = 48.0;

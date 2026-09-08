@@ -67,7 +67,7 @@ class WelcomeTopHeader extends StatelessWidget {
                   ],
                 ),
                 child: const Text(
-                  'भारत',
+                  'India',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
@@ -84,8 +84,8 @@ class WelcomeTopHeader extends StatelessWidget {
           text: const TextSpan(
             style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: AppColors.deepRust),
             children: [
-              TextSpan(text: 'शिल्प'),
-              TextSpan(text: 'kaar', style: TextStyle(color: AppColors.warmTerracotta)),
+              TextSpan(text: 'Shilp'),
+              TextSpan(text: 'Kaar', style: TextStyle(color: AppColors.warmTerracotta)),
             ],
           ),
         ),

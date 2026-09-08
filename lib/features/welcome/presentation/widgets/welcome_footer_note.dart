@@ -15,7 +15,7 @@ class WelcomeFooterNote extends StatelessWidget {
             const SizedBox(width: 6),
             Flexible(
               child: Text(
-                'Specially Built for Indian Artisans • पारंपरिक कारीगरों के लिए',
+                'Specially Built for Indian Artisans',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,

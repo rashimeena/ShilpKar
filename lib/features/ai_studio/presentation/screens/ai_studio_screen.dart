@@ -42,7 +42,7 @@ class AiStudioScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: CustomButton(
-              label: 'Catalog & Smart Pricing Par Jayein',
+              label: 'Continue to Smart Pricing',
               onPressed: () {
                 context.push('/smart-pricing');
               },

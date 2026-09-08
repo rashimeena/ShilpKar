@@ -69,9 +69,8 @@ class WelcomePhilosophyCard extends StatelessWidget {
                   child: const Column(
                     children: [
                       Icon(Icons.photo_camera, size: 22, color: AppColors.deepBronze),
-                      SizedBox(height: 4),
+                      SizedBox(height: 6),
                       Text('Photo', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
-                      Text('फोटो लें', style: TextStyle(fontSize: 10, color: AppColors.textSecondary)),
                     ],
                   ),
                 ),
@@ -80,7 +79,7 @@ class WelcomePhilosophyCard extends StatelessWidget {
               // Step 2: Voice (Highlighted Pill)
               Expanded(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
                   decoration: BoxDecoration(
                     color: AppColors.deepRust,
                     borderRadius: BorderRadius.circular(12),
@@ -95,9 +94,8 @@ class WelcomePhilosophyCard extends StatelessWidget {
                   child: const Column(
                     children: [
                       Icon(Icons.mic, size: 22, color: AppColors.warmSand),
-                      SizedBox(height: 4),
+                      SizedBox(height: 6),
                       Text('Voice', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.surfaceWhite)),
-                      Text('बोलें', style: TextStyle(fontSize: 10, color: AppColors.warmSand)),
                     ],
                   ),
                 ),
@@ -106,7 +104,7 @@ class WelcomePhilosophyCard extends StatelessWidget {
               // Step 3: Sell
               Expanded(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceSubtle,
                     borderRadius: BorderRadius.circular(12),
@@ -114,9 +112,8 @@ class WelcomePhilosophyCard extends StatelessWidget {
                   child: const Column(
                     children: [
                       Icon(Icons.payments_outlined, size: 22, color: AppColors.deepBronze),
-                      SizedBox(height: 4),
+                      SizedBox(height: 6),
                       Text('Sell', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
-                      Text('बेचें', style: TextStyle(fontSize: 10, color: AppColors.textSecondary)),
                     ],
                   ),
                 ),
@@ -137,7 +134,7 @@ class WelcomePhilosophyCard extends StatelessWidget {
                 SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    '"Added one red clay pot for ₹450 / एक लाल मिट्टी का मटका ₹450 में जोड़ा"',
+                    '"Added one red clay pot for ₹450"',
                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.deepBronze),
                   ),
                 ),

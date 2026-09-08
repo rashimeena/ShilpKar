@@ -19,8 +19,8 @@ class AddProductScreen extends ConsumerWidget {
       body: Column(
         children: [
           const WarliHeader(
-            title: 'Bolke Product Jodein',
-            subtitle: 'Photo kheenchein aur bolke vivaran dein',
+            title: 'Add Product by Voice',
+            subtitle: 'Take a photo and speak to describe your product',
           ),
           Expanded(
             child: Padding(
@@ -45,7 +45,7 @@ class AddProductScreen extends ConsumerWidget {
                               children: [
                                 Icon(Icons.camera_alt, size: 48, color: AppColors.terracotta),
                                 SizedBox(height: 8),
-                                Text('Photo Kheenchein (Tap to Take Photo)', style: TextStyle(fontWeight: FontWeight.bold)),
+                                Text('Tap to Take Photo', style: TextStyle(fontWeight: FontWeight.bold)),
                               ],
                             )
                           : const Center(
@@ -62,9 +62,9 @@ class AddProductScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 24),
                   VoiceMicButton(
-                    label: 'Product ke Baare Mein Bolein',
+                    label: 'Speak Product Description',
                     onPressed: () {
-                      ref.read(addProductProvider.notifier).setVoiceNote('Yeh terracotta meenakari diya set hai 6 pieces ka');
+                      ref.read(addProductProvider.notifier).setVoiceNote('Handcrafted terracotta diya set with 6 pieces');
                     },
                   ),
                   const SizedBox(height: 16),
@@ -76,7 +76,7 @@ class AddProductScreen extends ConsumerWidget {
                     ),
                   const Spacer(),
                   CustomButton(
-                    label: 'AI Studio Mein Process Karein',
+                    label: 'Process in AI Studio',
                     onPressed: () {
                       context.push('/ai-studio');
                     },

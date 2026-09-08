@@ -100,10 +100,10 @@ class WelcomeHeroSection extends StatelessWidget {
         const SizedBox(height: 16),
         // Cultural Value Proposition
         const Text(
-          'Digitize Your Art\nअपनी कला को डिजिटल बनाएं',
+          'Digitize Your Art',
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 24,
+            fontSize: 26,
             fontWeight: FontWeight.bold,
             color: AppColors.deepRust,
             height: 1.2,
