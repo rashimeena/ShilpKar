@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class WelcomeState {
   final String selectedLanguage;
-  const WelcomeState({this.selectedLanguage = 'hi'});
+  const WelcomeState({this.selectedLanguage = 'en'});
 }
 
 class WelcomeNotifier extends StateNotifier<WelcomeState> {
