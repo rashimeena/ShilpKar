@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 
@@ -14,51 +15,68 @@ class AadhaarAuthScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      backgroundColor: AppColors.warmCream,
-      appBar: const AadhaarHeaderBar(),
-      body: Stack(
-        children: [
-          // Subtle artisan texture canvas background
-          Positioned.fill(
-            child: Opacity(
-              opacity: 0.06,
-              child: Image.asset(
-                'assets/images/artisan_texture.jpg',
-                fit: BoxFit.cover,
-                repeat: ImageRepeat.repeat,
-                errorBuilder: (context, error, _) => const SizedBox.shrink(),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        systemNavigationBarColor: AppColors.warmCream,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
+      child: Scaffold(
+        backgroundColor: AppColors.warmCream,
+        appBar: const AadhaarHeaderBar(),
+        body: Container(
+          color: AppColors.warmCream,
+          width: double.infinity,
+          height: double.infinity,
+          child: Stack(
+            children: [
+              // Subtle artisan texture canvas background
+              Positioned.fill(
+                child: Container(
+                  color: AppColors.warmCream,
+                  child: Opacity(
+                    opacity: 0.06,
+                    child: Image.asset(
+                      'assets/images/artisan_texture.jpg',
+                      fit: BoxFit.cover,
+                      repeat: ImageRepeat.repeat,
+                      errorBuilder: (context, error, _) => const SizedBox.shrink(),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
 
-          // Main scrollable content
-          const SafeArea(
-            bottom: false,
-            child: SingleChildScrollView(
-              physics: BouncingScrollPhysics(),
-              padding: EdgeInsets.symmetric(horizontal: 18.0, vertical: 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  // 1. Hero Artisan Illustration & Title ("Apna Aadhar Verify Karein")
-                  AadhaarTrustHaloCard(),
-                  SizedBox(height: 16),
+              // Main scrollable content
+              const SafeArea(
+                bottom: false,
+                child: SingleChildScrollView(
+                  physics: BouncingScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(18.0, 16.0, 18.0, 24.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      // 1. Hero Artisan Illustration & Title ("Apna Aadhar Verify Karein")
+                      AadhaarTrustHaloCard(),
+                      SizedBox(height: 16),
 
-                  // 2. Aadhaar Number Field & 6-Digit OTP Verification Box
-                  AadhaarInputCard(),
-                  SizedBox(height: 16),
+                      // 2. Aadhaar Number Field & 6-Digit OTP Verification Box
+                      AadhaarInputCard(),
+                      SizedBox(height: 16),
 
-                  // 3. Mic Guidance Dialogue, Verification Badges & CTA Button
-                  AadhaarActionsSection(),
-                  SizedBox(height: 12),
-                ],
+                      // 3. Mic Guidance Dialogue, Verification Badges & CTA Button
+                      AadhaarActionsSection(),
+                      SizedBox(height: 12),
+                    ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 }
+
 

@@ -106,92 +106,69 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // ------------------ Field 1: Product Name ------------------
-        _buildFieldHeader(
-          label: '1. Product Name',
-          requiredStar: true,
-          subBadge: 'Title',
-          subBadgeColor: AppColors.deepRust,
-        ),
+        _buildFieldLabel('Product Name', required: true),
         const SizedBox(height: 6),
         _buildInputField(
           controller: _titleController,
           onChanged: (val) => ref.read(catalogProvider.notifier).updateField(title: val),
-          fieldName: 'Product Name',
+          hintText: 'Enter product name',
         ),
 
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
 
         // ------------------ Field 2: Category ------------------
-        _buildFieldHeader(
-          label: '2. Category',
-          subBadge: 'Auto-Detected',
-          subBadgeColor: AppColors.textSecondary,
-        ),
+        _buildFieldLabel('Category'),
         const SizedBox(height: 6),
         _buildInputField(
           controller: _categoryController,
-          prefixIcon: Icons.category,
+          prefixIcon: Icons.category_outlined,
           onChanged: (val) => ref.read(catalogProvider.notifier).updateField(category: val),
-          fieldName: 'Category',
+          hintText: 'Enter product category',
         ),
 
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
 
         // ------------------ Field 3: Material ------------------
-        _buildFieldHeader(
-          label: '3. Material',
-          subBadge: 'Raw Material',
-          subBadgeColor: AppColors.deepRust,
-        ),
+        _buildFieldLabel('Craft Material'),
         const SizedBox(height: 6),
         _buildInputField(
           controller: _materialController,
-          prefixIcon: Icons.filter_vintage,
+          prefixIcon: Icons.filter_vintage_outlined,
           onChanged: (val) => ref.read(catalogProvider.notifier).updateField(material: val),
-          fieldName: 'Material',
+          hintText: 'Enter raw material used',
         ),
 
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
 
         // ------------------ Field 4: Color & Finish ------------------
-        _buildFieldHeader(
-          label: '4. Color & Finish',
-          subBadge: 'Craft Polish',
-          subBadgeColor: AppColors.textSecondary,
-        ),
+        _buildFieldLabel('Color & Finish'),
         const SizedBox(height: 6),
         _buildInputField(
           controller: _colorController,
-          prefixIcon: Icons.palette,
+          prefixIcon: Icons.palette_outlined,
           onChanged: (val) => ref.read(catalogProvider.notifier).updateField(colorFinish: val),
-          fieldName: 'Color & Finish',
+          hintText: 'Enter color or polish details',
         ),
 
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
 
         // ------------------ Field 5: Product Tags ------------------
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Row(
-              children: [
-                Icon(Icons.tag, size: 18, color: AppColors.deepRust),
-                SizedBox(width: 4),
-                Text(
-                  '5. Product Tags (Marketplace Search)',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.deepBronze,
-                  ),
-                ),
-              ],
+            const Text(
+              'Product Tags',
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w700,
+                color: AppColors.deepRust,
+              ),
             ),
             GestureDetector(
               onTap: _showAddTagDialog,
               child: const Row(
                 children: [
-                  Icon(Icons.add_circle_outline, size: 16, color: AppColors.deepRust),
+                  Icon(Icons.add_circle_outline, size: 15, color: AppColors.deepRust),
                   SizedBox(width: 4),
                   Text(
                     '+ Add Tag',
@@ -211,8 +188,9 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
           width: double.infinity,
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: AppColors.warmSand.withValues(alpha: 0.25),
+            color: AppColors.warmCream,
             borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.deepRust.withValues(alpha: 0.25)),
           ),
           child: Wrap(
             spacing: 8,
@@ -220,16 +198,11 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
             children: [
               ...state.tags.map(
                 (tag) => Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceWhite,
+                    color: AppColors.warmCream,
                     borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.deepBronze.withValues(alpha: 0.05),
-                        blurRadius: 4,
-                      ),
-                    ],
+                    border: Border.all(color: AppColors.deepRust.withValues(alpha: 0.3)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -238,45 +211,14 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
                         tag,
                         style: const TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.deepBronze,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.deepRust,
                         ),
                       ),
                       const SizedBox(width: 4),
                       GestureDetector(
                         onTap: () => ref.read(catalogProvider.notifier).removeTag(tag),
-                        child: const Icon(Icons.close, size: 14, color: AppColors.textMuted),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              GestureDetector(
-                onTap: () => widget.onTriggerVoice?.call('Product Tags'),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: AppColors.warmTerracotta,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.warmTerracotta.withValues(alpha: 0.25),
-                        blurRadius: 4,
-                      ),
-                    ],
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.mic, size: 14, color: AppColors.surfaceWhite),
-                      SizedBox(width: 4),
-                      Text(
-                        'Speak Tags',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.surfaceWhite,
-                        ),
+                        child: const Icon(Icons.close, size: 14, color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -286,29 +228,26 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
           ),
         ),
 
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
 
         // ------------------ Field 6: Full Description ------------------
-        _buildFieldHeader(
-          label: 'Artisan Story & Product Description',
-          subBadge: 'Product Story',
-          subBadgeColor: AppColors.textSecondary,
-        ),
+        _buildFieldLabel('Artisan Story & Product Description'),
         const SizedBox(height: 6),
         Container(
           decoration: BoxDecoration(
             color: AppColors.warmCream,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.warmSand.withValues(alpha: 0.6)),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.deepRust.withValues(alpha: 0.3)),
             boxShadow: [
               BoxShadow(
-                color: AppColors.deepBronze.withValues(alpha: 0.04),
-                blurRadius: 8,
+                color: AppColors.deepRust.withValues(alpha: 0.03),
+                blurRadius: 6,
                 offset: const Offset(0, 2),
               ),
             ],
           ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               TextField(
                 controller: _descController,
@@ -316,80 +255,48 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
                 onChanged: (val) => ref.read(catalogProvider.notifier).updateField(description: val),
                 style: const TextStyle(
                   fontSize: 14,
-                  color: AppColors.deepBronze,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.deepRust,
                   height: 1.4,
                 ),
                 decoration: const InputDecoration(
-                  contentPadding: EdgeInsets.all(16),
+                  contentPadding: EdgeInsets.all(14),
                   border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        // AI Refine action simulation
-                        ref.read(catalogProvider.notifier).updateField(
-                          description:
-                              '${_descController.text} Refined with rich heritage keywords for festival buyers.',
-                        );
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: AppColors.warmSand.withValues(alpha: 0.4),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: const Row(
-                          children: [
-                            Icon(Icons.auto_fix_normal, size: 14, color: AppColors.deepRust),
-                            SizedBox(width: 4),
-                            Text(
-                              'AI Refine',
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.deepBronze,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                padding: const EdgeInsets.only(right: 10, bottom: 10),
+                child: GestureDetector(
+                  onTap: () {
+                    ref.read(catalogProvider.notifier).updateField(
+                      description:
+                          '${_descController.text} Refined with heritage keywords for festival buyers.',
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: AppColors.warmTerracotta.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    GestureDetector(
-                      onTap: () => widget.onTriggerVoice?.call('Product Description'),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: AppColors.warmTerracotta,
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.warmTerracotta.withValues(alpha: 0.25),
-                              blurRadius: 4,
-                            ),
-                          ],
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.auto_fix_normal, size: 13, color: AppColors.warmTerracotta),
+                        SizedBox(width: 4),
+                        Text(
+                          'AI Refine',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.warmTerracotta,
+                          ),
                         ),
-                        child: const Row(
-                          children: [
-                            Icon(Icons.mic, size: 16, color: AppColors.surfaceWhite),
-                            SizedBox(width: 4),
-                            Text(
-                              'Voice Edit',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.surfaceWhite,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ],
@@ -399,44 +306,26 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
     );
   }
 
-  Widget _buildFieldHeader({
-    required String label,
-    bool requiredStar = false,
-    required String subBadge,
-    required Color subBadgeColor,
-  }) {
+  Widget _buildFieldLabel(String label, {bool required = false}) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: AppColors.deepBronze,
-              ),
-            ),
-            if (requiredStar)
-              const Text(
-                ' *',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.error,
-                ),
-              ),
-          ],
-        ),
         Text(
-          subBadge,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: subBadgeColor,
+          label,
+          style: const TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w700,
+            color: AppColors.deepRust,
           ),
         ),
+        if (required)
+          const Text(
+            ' *',
+            style: TextStyle(
+              fontSize: 13.5,
+              fontWeight: FontWeight.bold,
+              color: AppColors.error,
+            ),
+          ),
       ],
     );
   }
@@ -445,17 +334,17 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
     required TextEditingController controller,
     IconData? prefixIcon,
     required Function(String) onChanged,
-    required String fieldName,
+    required String hintText,
   }) {
     return Container(
-      height: 52,
+      height: 50,
       decoration: BoxDecoration(
         color: AppColors.warmCream,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.warmSand.withValues(alpha: 0.6)),
+        border: Border.all(color: AppColors.deepRust.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
-            color: AppColors.deepBronze.withValues(alpha: 0.04),
+            color: AppColors.deepRust.withValues(alpha: 0.03),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -465,7 +354,7 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
         children: [
           if (prefixIcon != null) ...[
             const SizedBox(width: 12),
-            Icon(prefixIcon, size: 20, color: AppColors.deepRust),
+            Icon(prefixIcon, size: 18, color: AppColors.deepRust),
             const SizedBox(width: 8),
           ] else ...[
             const SizedBox(width: 14),
@@ -476,38 +365,21 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
               onChanged: onChanged,
               style: const TextStyle(
                 fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: AppColors.deepBronze,
+                fontWeight: FontWeight.w700,
+                color: AppColors.deepRust,
               ),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
                 isDense: true,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: GestureDetector(
-              onTap: () => widget.onTriggerVoice?.call(fieldName),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(
-                  color: AppColors.warmTerracotta,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.mic, size: 14, color: AppColors.surfaceWhite),
-                    SizedBox(width: 4),
-                    Text(
-                      'Speak',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.surfaceWhite,
-                      ),
-                    ),
-                  ],
+                hintText: hintText,
+                hintStyle: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.deepBronze.withValues(alpha: 0.45),
                 ),
               ),
             ),
@@ -517,3 +389,4 @@ class _CatalogFormFieldsState extends ConsumerState<CatalogFormFields> {
     );
   }
 }
+

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
@@ -59,248 +60,268 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
       }
     }
 
-    return Scaffold(
-      backgroundColor: AppColors.warmCream,
-      appBar: const ShilpkaarTopBar(
-        screenLabel: 'Voice Onboarding',
-        subtitle: 'Artisan Profile Setup',
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        systemNavigationBarColor: AppColors.warmCream,
+        systemNavigationBarIconBrightness: Brightness.dark,
       ),
-      body: Stack(
-        children: [
-          // Subtle artisan texture canvas background
-          Positioned.fill(
-            child: Opacity(
-              opacity: 0.06,
-              child: Image.asset(
-                'assets/images/artisan_texture.jpg',
-                fit: BoxFit.cover,
-                repeat: ImageRepeat.repeat,
-                errorBuilder: (context, error, _) => const SizedBox.shrink(),
-              ),
-            ),
-          ),
-
-          // Main scrollable content
-          SafeArea(
-            bottom: false,
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // ── 1. Hero Voice Mic Card ──
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color(0xFF521C0E), // Deep dark rust
-                          Color(0xFF3B1208), // Dark maroon
-                        ],
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.deepRust.withValues(alpha: 0.2),
-                          blurRadius: 14,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        // Glowing Mic Button
-                        GestureDetector(
-                          onTap: () {
-                            ref.read(voiceOnboardingProvider.notifier).toggleListening();
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
-                            width: 72,
-                            height: 72,
-                            decoration: BoxDecoration(
-                              color: state.isListening ? AppColors.error : AppColors.warmTerracotta,
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: (state.isListening ? AppColors.error : AppColors.warmTerracotta)
-                                      .withValues(alpha: 0.45),
-                                  blurRadius: 20,
-                                  spreadRadius: 4,
-                                ),
-                              ],
-                            ),
-                            child: Icon(
-                              state.isListening ? Icons.stop : Icons.mic,
-                              color: AppColors.surfaceWhite,
-                              size: 34,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 14),
-
-                        // Title
-                        Text(
-                          state.isListening
-                              ? 'सुन रहा हूँ... बोलिये'
-                              : (state.hasSpoken ? 'Voice Recorded! Fields Filled' : 'Bolkar Profile Fill Karein'),
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.warmSand,
-                            letterSpacing: 0.3,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-
-                        // Subtitle instruction
-                        Text(
-                          state.isListening
-                              ? 'Speaking details... (Name, Craft, City)'
-                              : 'Tap mic & say: "Mera naam Ramkishore hai, Jaipur se hu, pottery banata hu"',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: AppColors.warmCream.withValues(alpha: 0.85),
-                          ),
-                        ),
-
-                        if (state.transcription.isNotEmpty) ...[
-                          const SizedBox(height: 12),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: AppColors.warmSand.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: AppColors.warmSand.withValues(alpha: 0.3)),
-                            ),
-                            child: Text(
-                              '"${state.transcription}"',
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontSize: 11.5,
-                                fontStyle: FontStyle.italic,
-                                color: AppColors.warmCream,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
+      child: Scaffold(
+        backgroundColor: AppColors.warmCream,
+        appBar: const ShilpkaarTopBar(
+          screenLabel: 'Voice Onboarding',
+          subtitle: 'Artisan Profile Setup',
+        ),
+        body: Container(
+          color: AppColors.warmCream,
+          width: double.infinity,
+          height: double.infinity,
+          child: Stack(
+            children: [
+              // Subtle artisan texture canvas background
+              Positioned.fill(
+                child: Container(
+                  color: AppColors.warmCream,
+                  child: Opacity(
+                    opacity: 0.06,
+                    child: Image.asset(
+                      'assets/images/artisan_texture.jpg',
+                      fit: BoxFit.cover,
+                      repeat: ImageRepeat.repeat,
+                      errorBuilder: (context, error, _) => const SizedBox.shrink(),
                     ),
                   ),
-                  const SizedBox(height: 20),
+                ),
+              ),
 
-                  // Section Header
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              // Main scrollable content
+              SafeArea(
+                bottom: false,
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(18.0, 16.0, 18.0, 24.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Voice Auto-Filled Profile',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.deepRust,
-                        ),
-                      ),
+                      // ── 1. Hero Voice Mic Card ──
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          color: AppColors.forestGreen.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Row(
-                          children: [
-                            Icon(Icons.check_circle, size: 13, color: AppColors.forestGreen),
-                            SizedBox(width: 4),
-                            Text(
-                              'Auto-filled ✓',
-                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
+                          borderRadius: BorderRadius.circular(20),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Color(0xFF521C0E), // Deep dark rust
+                              Color(0xFF3B1208), // Dark maroon
+                            ],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.deepRust.withValues(alpha: 0.2),
+                              blurRadius: 14,
+                              offset: const Offset(0, 4),
                             ),
                           ],
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
+                        child: Column(
+                          children: [
+                            // Glowing Mic Button
+                            GestureDetector(
+                              onTap: () {
+                                ref.read(voiceOnboardingProvider.notifier).toggleListening();
+                              },
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 300),
+                                width: 72,
+                                height: 72,
+                                decoration: BoxDecoration(
+                                  color: state.isListening ? AppColors.error : AppColors.warmTerracotta,
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: (state.isListening ? AppColors.error : AppColors.warmTerracotta)
+                                          .withValues(alpha: 0.45),
+                                      blurRadius: 20,
+                                      spreadRadius: 4,
+                                    ),
+                                  ],
+                                ),
+                                child: Icon(
+                                  state.isListening ? Icons.stop : Icons.mic,
+                                  color: AppColors.surfaceWhite,
+                                  size: 34,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 14),
 
-                  // ── 2. Profile Input Fields ──
-                  _ProfileInputField(
-                    label: 'Artisan Name',
-                    icon: Icons.person_outline_rounded,
-                    controller: _nameController,
-                    onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateArtisanName(v),
-                  ),
-                  const SizedBox(height: 12),
+                            // Title
+                            Text(
+                              state.isListening
+                                  ? 'सुन रहा हूँ... बोलिये'
+                                  : (state.hasSpoken ? 'Voice Recorded! Fields Filled' : 'Bolkar Profile Fill Karein'),
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.warmSand,
+                                letterSpacing: 0.3,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
 
-                  _ProfileInputField(
-                    label: 'Craft & Artform',
-                    icon: Icons.palette_outlined,
-                    controller: _craftController,
-                    onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateCraftCategory(v),
-                  ),
-                  const SizedBox(height: 12),
+                            // Subtitle instruction
+                            Text(
+                              state.isListening
+                                  ? 'Speaking details... (Name, Craft, City)'
+                                  : 'Tap mic & say: "Mera naam Ramkishore hai, Jaipur se hu, pottery banata hu"',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.warmCream.withValues(alpha: 0.85),
+                              ),
+                            ),
 
-                  _ProfileInputField(
-                    label: 'City & State',
-                    icon: Icons.location_on_outlined,
-                    controller: _locationController,
-                    onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateLocation(v),
-                  ),
-                  const SizedBox(height: 12),
-
-                  _ProfileInputField(
-                    label: 'Craft Experience',
-                    icon: Icons.workspace_premium_outlined,
-                    controller: _expController,
-                    onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateExperience(v),
-                  ),
-                  const SizedBox(height: 22),
-
-                  // ── 3. Confirmation CTA Button ──
-                  SizedBox(
-                    width: double.infinity,
-                    height: 52,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.warmTerracotta,
-                        foregroundColor: AppColors.surfaceWhite,
-                        elevation: 4,
-                        shadowColor: AppColors.warmTerracotta.withValues(alpha: 0.4),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                            if (state.transcription.isNotEmpty) ...[
+                              const SizedBox(height: 12),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: AppColors.warmSand.withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: AppColors.warmSand.withValues(alpha: 0.3)),
+                                ),
+                                child: Text(
+                                  '"${state.transcription}"',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: 11.5,
+                                    fontStyle: FontStyle.italic,
+                                    color: AppColors.warmCream,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                      onPressed: () {
-                        context.go('/dashboard');
-                      },
-                      child: const Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      const SizedBox(height: 20),
+
+                      // Section Header
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Details Sahi Hain - Dashboard Par Jayein',
+                          const Text(
+                            'Voice Auto-Filled Profile',
                             style: TextStyle(
-                              fontSize: 15.5,
+                              fontSize: 16,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.surfaceWhite,
-                              letterSpacing: 0.3,
+                              color: AppColors.deepRust,
                             ),
                           ),
-                          SizedBox(width: 8),
-                          Icon(Icons.arrow_forward_rounded, size: 20),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: AppColors.forestGreen.withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Row(
+                              children: [
+                                Icon(Icons.check_circle, size: 13, color: AppColors.forestGreen),
+                                SizedBox(width: 4),
+                                Text(
+                                  'Auto-filled ✓',
+                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
-                    ),
+                      const SizedBox(height: 12),
+
+                      // ── 2. Profile Input Fields ──
+                      _ProfileInputField(
+                        label: 'Artisan Name',
+                        icon: Icons.person_outline_rounded,
+                        controller: _nameController,
+                        onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateArtisanName(v),
+                      ),
+                      const SizedBox(height: 12),
+
+                      _ProfileInputField(
+                        label: 'Craft & Artform',
+                        icon: Icons.palette_outlined,
+                        controller: _craftController,
+                        onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateCraftCategory(v),
+                      ),
+                      const SizedBox(height: 12),
+
+                      _ProfileInputField(
+                        label: 'City & State',
+                        icon: Icons.location_on_outlined,
+                        controller: _locationController,
+                        onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateLocation(v),
+                      ),
+                      const SizedBox(height: 12),
+
+                      _ProfileInputField(
+                        label: 'Craft Experience',
+                        icon: Icons.workspace_premium_outlined,
+                        controller: _expController,
+                        onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateExperience(v),
+                      ),
+                      const SizedBox(height: 22),
+
+                      // ── 3. Confirmation CTA Button ──
+                      SizedBox(
+                        width: double.infinity,
+                        height: 52,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.warmTerracotta,
+                            foregroundColor: AppColors.surfaceWhite,
+                            elevation: 4,
+                            shadowColor: AppColors.warmTerracotta.withValues(alpha: 0.4),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                          onPressed: () {
+                            context.go('/dashboard');
+                          },
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  "Yes, That's Correct",
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.surfaceWhite,
+                                    letterSpacing: 0.3,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 8),
+                              Icon(Icons.arrow_forward_rounded, size: 20),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
                   ),
-                  const SizedBox(height: 16),
-                ],
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

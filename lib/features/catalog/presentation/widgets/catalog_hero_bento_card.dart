@@ -16,204 +16,157 @@ class CatalogHeroBentoCard extends ConsumerWidget {
     final isPlaying = state.isPlayingAudio;
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: Stack(
-        children: [
-          // Background Image
-          AspectRatio(
-            aspectRatio: 16 / 11,
-            child: Image.network(
-              productImageUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: AppColors.deepBronze,
-                child: const Center(
-                  child: Icon(Icons.image, size: 48, color: AppColors.warmSand),
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.deepRust.withValues(alpha: 0.12),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Stack(
+          children: [
+            // Background Image
+            AspectRatio(
+              aspectRatio: 16 / 10,
+              child: Image.network(
+                productImageUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  color: AppColors.deepRust,
+                  child: const Center(
+                    child: Icon(Icons.image, size: 48, color: AppColors.warmSand),
+                  ),
                 ),
               ),
             ),
-          ),
 
-          // Gradient Overlay
-          Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.3),
-                    Colors.transparent,
-                    AppColors.deepBronze.withValues(alpha: 0.85),
-                  ],
-                  stops: const [0.0, 0.4, 1.0],
+            // Gradient Overlay
+            Positioned.fill(
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.15),
+                      Colors.transparent,
+                      Colors.black.withValues(alpha: 0.8),
+                    ],
+                    stops: const [0.0, 0.45, 1.0],
+                  ),
                 ),
               ),
             ),
-          ),
 
-          // Top Badges
-          Positioned(
-            top: 12,
-            left: 12,
-            right: 64,
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: AppColors.warmSand,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.15),
-                        blurRadius: 4,
-                      ),
-                    ],
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.auto_fix_high, size: 14, color: AppColors.deepBronze),
-                      SizedBox(width: 4),
-                      Text(
-                        '✨ AI Generated',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.deepBronze,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            // Audio Preview Button (Top Right)
+            Positioned(
+              top: 12,
+              right: 12,
+              child: GestureDetector(
+                onTap: () {
+                  ref.read(catalogProvider.notifier).toggleAudioPlayback();
+                },
+                child: Container(
+                  width: 38,
+                  height: 38,
                   decoration: BoxDecoration(
                     color: AppColors.surfaceWhite.withValues(alpha: 0.9),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.verified, size: 14, color: AppColors.deepRust),
-                      SizedBox(width: 4),
-                      Text(
-                        'Original Craft',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.deepBronze,
-                        ),
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.2),
+                        blurRadius: 6,
                       ),
                     ],
                   ),
-                ),
-              ],
-            ),
-          ),
-
-          // Audio Preview Button (Top Right)
-          Positioned(
-            top: 12,
-            right: 12,
-            child: GestureDetector(
-              onTap: () {
-                ref.read(catalogProvider.notifier).toggleAudioPlayback();
-              },
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceWhite.withValues(alpha: 0.9),
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.2),
-                      blurRadius: 6,
-                    ),
-                  ],
-                ),
-                child: Icon(
-                  isPlaying ? Icons.pause : Icons.volume_up,
-                  size: 22,
-                  color: isPlaying ? AppColors.error : AppColors.deepRust,
+                  child: Icon(
+                    isPlaying ? Icons.pause : Icons.volume_up,
+                    size: 20,
+                    color: isPlaying ? AppColors.error : AppColors.deepRust,
+                  ),
                 ),
               ),
             ),
-          ),
 
-          // Bottom Info & Action
-          Positioned(
-            bottom: 14,
-            left: 14,
-            right: 14,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'JAIPUR POTTERY • CRAFT ID #4829',
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.8,
-                          color: AppColors.warmSand.withValues(alpha: 0.95),
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      const Text(
-                        'Handcrafted Terracotta Diya',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.surfaceWhite,
-                          height: 1.2,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () {
-                    context.push('/ai-studio');
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.25),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
-                    ),
-                    child: const Row(
+            // Bottom Info Row (Title, Price & Change Photo action)
+            Positioned(
+              bottom: 12,
+              left: 14,
+              right: 14,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.photo_camera, size: 14, color: AppColors.surfaceWhite),
-                        SizedBox(width: 4),
                         Text(
-                          'Change Photo',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
+                          state.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
                             color: AppColors.surfaceWhite,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        const Text(
+                          'Terracotta Pottery • In Stock',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.warmSand,
                           ),
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 8),
+
+                  // Change Photo Button
+                  GestureDetector(
+                    onTap: () {
+                      context.push('/ai-studio');
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.25),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.photo_camera_outlined, size: 14, color: AppColors.surfaceWhite),
+                          SizedBox(width: 4),
+                          Text(
+                            'Change Photo',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.surfaceWhite,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
+

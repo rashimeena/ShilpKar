@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 
+/// Voice Assistant Banner inspired by Homescreen's "Bolke List Karo" card.
 class CatalogVoiceBanner extends StatelessWidget {
   final VoidCallback? onTapMic;
 
@@ -9,73 +10,78 @@ class CatalogVoiceBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       decoration: BoxDecoration(
-        color: AppColors.warmCream,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.warmSand.withValues(alpha: 0.5)),
+        borderRadius: BorderRadius.circular(20),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFF521C0E), // Deep dark rust
+            Color(0xFF3B1208), // Dark maroon
+          ],
+        ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.deepBronze.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            color: AppColors.deepRust.withValues(alpha: 0.22),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Row(
         children: [
+          // Glowing Mic Icon Circle
           GestureDetector(
             onTap: onTapMic,
             child: Container(
-              width: 42,
-              height: 42,
-              decoration: const BoxDecoration(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
                 color: AppColors.warmTerracotta,
                 shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.warmTerracotta.withValues(alpha: 0.45),
+                    blurRadius: 14,
+                    spreadRadius: 2,
+                  ),
+                ],
               ),
-              child: const Icon(Icons.mic, color: AppColors.surfaceWhite, size: 24),
+              child: const Icon(
+                Icons.mic,
+                color: AppColors.surfaceWhite,
+                size: 28,
+              ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 14),
+
+          // Title & Subtitle
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text(
-                  'Edit Anytime by Voice',
+              children: [
+                const Text(
+                  'Bolke Edit Karein',
                   style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.deepBronze,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.warmSand,
+                    letterSpacing: 0.2,
                   ),
                 ),
-                SizedBox(height: 2),
+                const SizedBox(height: 3),
                 Text(
-                  'Tap the mic icon next to any field or speak to update',
+                  'Tap mic to update title, category, or description via voice',
                   style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.textSecondary,
-                    height: 1.2,
+                    color: AppColors.warmCream.withValues(alpha: 0.85),
+                    height: 1.25,
                   ),
                 ),
               ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceWhite,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.warmSand),
-            ),
-            child: const Text(
-              'Voice AI',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-                color: AppColors.deepRust,
-              ),
             ),
           ),
         ],
@@ -83,3 +89,4 @@ class CatalogVoiceBanner extends StatelessWidget {
     );
   }
 }
+

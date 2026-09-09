@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 import '../providers/aadhaar_provider.dart';
@@ -87,6 +88,11 @@ class _AadhaarInputCardState extends ConsumerState<AadhaarInputCard> {
                 child: TextField(
                   controller: _aadhaarController,
                   keyboardType: TextInputType.number,
+                  maxLength: 12,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(12),
+                  ],
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
@@ -94,6 +100,7 @@ class _AadhaarInputCardState extends ConsumerState<AadhaarInputCard> {
                     color: AppColors.deepRust,
                   ),
                   decoration: InputDecoration(
+                    counterText: '',
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none,

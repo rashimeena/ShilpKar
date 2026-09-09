@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
-import '../widgets/catalog_top_announcement.dart';
-import '../widgets/catalog_title_header.dart';
-import '../widgets/catalog_hero_bento_card.dart';
-import '../widgets/catalog_voice_banner.dart';
-import '../widgets/catalog_form_fields.dart';
-import '../widgets/catalog_actions_footer.dart';
-import '../widgets/catalog_voice_hud.dart';
+import '../widgets/catalog_overview_hero_card.dart';
+import '../widgets/catalog_category_filter_bar.dart';
+import '../widgets/catalog_batch_action_bar.dart';
+import '../widgets/catalog_product_grid.dart';
+import '../widgets/catalog_overview_footer.dart';
 
-/// Screen: AI Catalog (Modular widgets, custom AppColors theme, voice editing & multi-language support)
+/// Screen: AI Catalog Overview (Matching the user reference mockup)
 class CatalogScreen extends ConsumerStatefulWidget {
   const CatalogScreen({super.key});
 
@@ -19,70 +19,97 @@ class CatalogScreen extends ConsumerStatefulWidget {
 }
 
 class _CatalogScreenState extends ConsumerState<CatalogScreen> {
-  bool _showVoiceHud = false;
-  String _activeVoiceFieldName = 'Field';
-
-  void _triggerVoiceHud(String fieldName) {
-    setState(() {
-      _activeVoiceFieldName = fieldName;
-      _showVoiceHud = true;
-    });
-  }
-
-  void _hideVoiceHud() {
-    setState(() {
-      _showVoiceHud = false;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.warmCream,
-      appBar: const ShilpkaarTopBar(
-        screenLabel: 'Products',
-        subtitle: 'AI-Powered Catalog Manager',
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        systemNavigationBarColor: AppColors.warmCream,
+        systemNavigationBarIconBrightness: Brightness.dark,
       ),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const CatalogTopAnnouncement(),
-                const SizedBox(height: 16),
-                const CatalogTitleHeader(),
-                const SizedBox(height: 16),
-                const CatalogHeroBentoCard(),
-                const SizedBox(height: 16),
-                CatalogVoiceBanner(
-                  onTapMic: () => _triggerVoiceHud('Voice Search / Edit'),
-                ),
-                const SizedBox(height: 16),
-                CatalogFormFields(
-                  onTriggerVoice: _triggerVoiceHud,
-                ),
-                const SizedBox(height: 24),
-                const CatalogActionsFooter(),
-                const SizedBox(height: 32),
-              ],
+      child: Scaffold(
+        backgroundColor: AppColors.warmCream,
+        appBar: ShilpkaarTopBar(
+          screenLabel: 'AI Catalog',
+          subtitle: '12 Products Organized & Ready',
+          trailingActions: [
+            IconButton(
+              icon: const Icon(Icons.search, color: AppColors.warmSand, size: 22),
+              onPressed: () {},
             ),
-          ),
-
-          // Floating Voice HUD Feedback Overlay
-          if (_showVoiceHud)
-            Positioned(
-              left: 16,
-              right: 16,
-              bottom: 20,
-              child: CatalogVoiceHud(
-                activeFieldName: _activeVoiceFieldName,
-                onClose: _hideVoiceHud,
+            IconButton(
+              icon: const Icon(Icons.auto_awesome, color: AppColors.warmSand, size: 20),
+              onPressed: () {
+                context.push('/add-product');
+              },
+            ),
+          ],
+        ),
+        body: Container(
+          color: AppColors.warmCream,
+          width: double.infinity,
+          height: double.infinity,
+          child: Stack(
+            children: [
+              // Subtle artisan texture canvas background
+              Positioned.fill(
+                child: Container(
+                  color: AppColors.warmCream,
+                  child: Opacity(
+                    opacity: 0.06,
+                    child: Image.asset(
+                      'assets/images/artisan_texture.jpg',
+                      fit: BoxFit.cover,
+                      repeat: ImageRepeat.repeat,
+                      errorBuilder: (context, error, _) => const SizedBox.shrink(),
+                    ),
+                  ),
+                ),
               ),
-            ),
-        ],
+
+              // Main scrollable content
+              SafeArea(
+                bottom: false,
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(16.0, 14.0, 16.0, 80.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      // 1. AI Auto-Categorized Hero Banner
+                      CatalogOverviewHeroCard(),
+                      SizedBox(height: 14),
+
+                      // 2. Category Filter Pills Bar (All, Pottery, Textile...)
+                      CatalogCategoryFilterBar(),
+                      SizedBox(height: 14),
+
+                      // 3. Selection & Batch Actions Bar (7 Selected, Publish All, Update Price)
+                      CatalogBatchActionBar(),
+                      SizedBox(height: 14),
+
+                      // 4. 2-Column Product Grid
+                      CatalogProductGrid(),
+                      SizedBox(height: 16),
+                    ],
+                  ),
+                ),
+              ),
+
+              // 5. Sticky Bottom Footer Action Dock
+              const Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: CatalogOverviewFooter(),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
 }
+
+
