@@ -1,0 +1,358 @@
+{
+  "@@locale": "en",
+  "appName": "ShilpKaar",
+  "appTagline": "Artisan Business Manager",
+  "languageHindi": "हिंदी • Hindi",
+  "languageEnglish": "English",
+  "language": "Language",
+  "save": "Save",
+  "cancel": "Cancel",
+  "back": "Back",
+  "continueText": "Continue",
+  "seeAll": "See all",
+  "active": "Active",
+  "synced": "Synced",
+
+  "navHome": "Home",
+  "navProducts": "Products",
+  "navAdd": "Add",
+  "navInsights": "Insights",
+  "navProfile": "Profile",
+
+  "welcomeBrandPrefix": "शिल्प",
+  "welcomeBrandSuffix": "kaar",
+  "welcomeHeroHeadline": "Turn Your Craft Digital",
+  "welcomeHeroSubtitle": "Voice-enabled marketplace for local artisans.\nList products & sell across marketplaces easily.",
+  "welcomeUsp1Title": "List With Voice",
+  "welcomeUsp1Subtitle": "Just speak to add your products in seconds",
+  "welcomeUsp2Title": "List Once • Sell Everywhere",
+  "welcomeUsp2Subtitle": "Connect to Amazon, Flipkart, Meesho & more instantly",
+  "welcomeUsp3Title": "Grow Your Business",
+  "welcomeUsp3Subtitle": "Track orders, earnings and grow your sales",
+  "welcomeStartButton": "Get Started",
+  "welcomeAlreadyAccount": "Already have account? ",
+  "welcomeLogin": "Login",
+
+  "aadhaarAuthTitle": "Aadhar Verification",
+  "aadhaarTrustTitle": "Verify Your Aadhar",
+  "aadhaarTrustSubtitle": "Secure & quick verification to become a Verified Artisan",
+  "aadhaarNumberLabel": "Aadhar Number",
+  "aadhaarNumberHint": "Enter 12-digit Aadhaar Number",
+  "aadhaarOtpVerification": "OTP Verification",
+  "aadhaarOtpSentMessage": "We sent 6-digit OTP to your Aadhar linked mobile ••••••• 7845",
+  "aadhaarResendOtpIn": "Resend OTP in ",
+  "aadhaarVoiceDialogue": "\"Aadhar verification will make you a verified artisan. This makes you eligible for Govt schemes and builds buyer trust.\"",
+  "aadhaarBadgeVerified": "Verified Artisan",
+  "aadhaarBadgeGovtScheme": "Govt Scheme Eligible",
+  "aadhaarVerifyCta": "Verify Now",
+  "aadhaarVerifying": "Verifying Aadhar...",
+  "aadhaarSecureFootnote": "Your data is secure • 256-bit encrypted • UIDAI compliant",
+
+  "verificationSuccessTitle": "Congratulations!\nYou are a Verified Artisan",
+  "verificationSuccessSubtitle": "Your artisan identity has been successfully verified via UIDAI Aadhar secure gateway.",
+  "verificationCompleteBadge": "Verification Complete",
+  "aadhaarVerifiedTitle": "Aadhaar Verified!",
+  "aadhaarVerifiedSubtitle": "Your Aadhaar has been successfully verified.",
+  "artisanNameLabel": "Artisan Name",
+  "artisanIdLabel": "Artisan ID",
+  "verificationStatusLabel": "Verification Status",
+  "verifiedStatus": "Verified ✓",
+  "artisanVoiceSetupCta": "Setup Profile with Voice",
+  "viewVerifiedProfile": "View Verified Profile",
+  "shareOnWhatsApp": "Share on WhatsApp",
+  "badgeLinkCopiedMessage": "Verified Badge Link Copied to Share on WhatsApp!",
+  "badgeLinkCopiedShort": "Badge Link Copied!",
+  "verificationIdLabel": "Artisan ID",
+  "verificationSchemeLabel": "Govt Scheme Status",
+  "verificationEligible": "Eligible for PM Vishwakarma",
+  "verificationSetupVoiceCta": "Setup Profile with Voice",
+  "verificationDashboardCta": "Go to Dashboard",
+
+  "greetingHello": "Hello",
+  "greetingSub": "Good Morning • Let's grow your craft today",
+  "heroVoiceTitle": "List With Voice",
+  "heroVoiceSubtitle": "Tap or speak to list your product via voice",
+  "heroVoiceListening": "Listening... please speak",
+  "heroVoiceListeningTitle": "Listening...",
+  "orders": "ORDERS",
+  "earnings": "EARNINGS",
+  "stores": "STORES",
+  "ordersToday": "+3 today",
+  "earningsThisWeek": "+₹1.2k this week",
+  "autoSyncing": "Auto-syncing",
+  "yourProducts": "Your Products",
+  "inStock": "In Stock",
+  "lowStock": "Low Stock",
+  "itemsLeft": "{count} left",
+  "@itemsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewsCount": "{count} views",
+  "@viewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marketplaceConnections": "Marketplace Connections",
+  "artisanTipTitle": "Artisan Tip",
+  "artisanTipDesc": "Say \"Today's Ledger\" anytime to check your daily orders without touching the screen.",
+  "defaultArtisanName": "Rajesh",
+  "productClayDiyaTitle": "Handcrafted Clay Diya",
+  "productClayDiyaSubtitle": "Natural terracotta traditional clay lamp",
+  "productHandwovenStoleTitle": "Handwoven Stole",
+  "productHandwovenStoleSubtitle": "Pure cotton handloom artisan stole",
+  "sharingOnWhatsapp": "Sharing {product} on WhatsApp!",
+  "@sharingOnWhatsapp": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "amazonSubtitle": "8 products active • Auto-sync on",
+  "flipkartSubtitle": "5 products active • Auto-sync on",
+  "meeshoSubtitle": "1 item needs photo update",
+  "needsReview": "1 Review",
+
+  "voiceOnboardingTitle": "Voice Onboarding",
+  "voiceOnboardingSubtitle": "Artisan Profile Setup",
+  "voiceProfileTitle": "Fill Profile With Voice",
+  "voiceProfileTitleListening": "Listening... please speak",
+  "voiceProfileTitleRecorded": "Voice Recorded! Fields Filled",
+  "voiceProfileHint": "Tap mic & say: \"My name is Ramkishore, from Jaipur, I make pottery\"",
+  "voiceProfileHintListening": "Speaking details... (Name, Craft, City)",
+  "voiceAutoFilledHeader": "Voice Auto-Filled Profile",
+  "autoFilledCheck": "Auto-filled ✓",
+  "craftAndArtformLabel": "Craft & Artform",
+  "cityAndStateLabel": "City & State",
+  "craftExperienceLabel": "Craft Experience",
+  "yesCorrectCta": "Yes, That's Correct",
+  "tapToSpeak": "Tap to Speak",
+  "listeningPrompt": "Listening to your voice...",
+  "craftCategoryLabel": "Craft Category",
+  "locationLabel": "Location",
+  "experienceLabel": "Experience",
+  "saveAndContinue": "Save & Continue",
+
+  "catalogTitle": "AI Catalog",
+  "catalogSubtitle": "Products Organized & Ready",
+  "searchProducts": "Search products...",
+  "addProduct": "Add Product",
+
+  "demoArtisanName": "Ramkishore Prajapati",
+  "demoCraft": "Terracotta & Clay Pottery",
+  "demoLocation": "Jaipur, Rajasthan",
+  "demoExperience": "12+ Years Master Artisan",
+  "demoSpeechTranscription": "My name is Ramkishore Prajapati. I am from Jaipur and make terracotta clay pottery, 12 years of experience.",
+
+  "catalogHeroTitle": "AI Auto-Categorized • 12 products organized & ready",
+  "catalogHeroSubtitle": "We analyzed & grouped your products for better marketplace listing",
+  "viewDetails": "View Details",
+  "categoryAll": "All",
+  "categoryPottery": "Pottery",
+  "categoryTextile": "Textile",
+  "categoryWoodcraft": "Woodcraft",
+  "categoryBestSeller": "Best Seller",
+  "selectedCount": "{count} Selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publishAll": "Publish All",
+  "updatePrice": "Update Price",
+  "publishingSelectedProducts": "Publishing selected products to Amazon, Flipkart & Meesho...",
+  "bulkPriceEditorOpened": "Bulk Price Editor opened.",
+  "badgeListed": "Listed • {count}",
+  "@badgeListed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeDraft": "Draft • {count}",
+  "@badgeDraft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inStockWithPcs": "In Stock • {count} pcs",
+  "@inStockWithPcs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lowStockWithPcs": "Low Stock • {count} pcs",
+  "@lowStockWithPcs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outOfStockWithPcs": "Out of Stock • 0 pcs",
+  "updatedJustNow": "Updated just now",
+  "bulkEdit": "Bulk Edit",
+  "syncToMarketplaces": "Sync to Marketplaces",
+
+  "addProductSubtitle": "Zero-Typing Voice Product Listing",
+  "tapAndSpeak": "Tap & Speak",
+  "listeningVoice": "Listening Voice...",
+  "addNewDiyaHint": "\"Add new diya...\"",
+  "saveDraft": "Save Draft",
+  "draftSavedSuccess": "Draft saved successfully!",
+  "zeroTypingListing": "ZERO TYPING LISTING",
+  "hundredPercentEasy": "100% Easy",
+  "newProduct": "New Product",
+  "takePhotoOrSpeak": "Take a photo or speak details ",
+  "noTypingRequired": "• No typing required",
+  "takePhoto": "TAKE PHOTO",
+  "takePhotoDesc": "Take a photo of your handcrafted product",
+  "photoLightHint1": "Clear photo in good light gives ",
+  "photoLightHint2": "3x better sales",
+  "photoCapturedFeedback": "Photo Captured! Clear light detected.",
+  "gallery": "Gallery",
+  "chooseFromGallery": "Choose from Gallery",
+  "speakDetails": "Speak Details",
+  "describeYourCraft": "Describe your craft",
+  "recentlyAddedCrafts": "Recently Added Crafts",
+  "listingsCount": "{count} Listings",
+  "@listingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productKhadiStoleTitle": "Khadi Cotton Stole",
+  "productKulhadCupsTitle": "Kulhad Cups (Set of 6)",
+
+  "aiVoiceAssisting": "AI VOICE ASSISTING • ACTIVE",
+  "activeLangBadge": "English",
+  "listeningPleaseSpeak": "Listening... please speak",
+  "demoVoiceTranscript": "“It's a handmade 6-inch clay diya, selling for ₹850.”",
+  "demoVoiceNote": "Natural terracotta finish, artisanal festive collection",
+  "tagItem": "Item: {value}",
+  "@tagItem": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tagSize": "Size: {value}",
+  "@tagSize": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tagPrice": "Price: {value}",
+  "@tagPrice": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemClayDiya": "Clay Diya",
+  "sizeSixInch": "6 Inch",
+  "step1Label": "1. Listening... (Voice captured)",
+  "step1Status": "Done ✓",
+  "step2Label": "2. Understanding product (AI analyzing...)",
+  "step2Status": "In Progress ⏳",
+  "step3Label": "3. Creating listing (Adding to catalog)...",
+  "step3Status": "Pending",
+
+  "pricingTitle": "Pricing",
+  "pricingSubtitle": "Smart AI Price Optimizer",
+  "pricingSmartPricingTitle": "Smart Pricing",
+  "pricingSmartPricingSubtitle": "AI recommended optimal selling price",
+  "pricingProductLabel": "PRODUCT",
+  "pricingProductTitle": "Handcrafted Terracotta Carved Pot Set (4 pcs)",
+  "pricingProductCategory": "Terracotta Carved Pot Set (4 pcs)",
+  "pricingHighFestivalDemand": "HIGH FESTIVAL DEMAND",
+  "pricingPerPiece": "per piece",
+  "pricingFairPriceCertified": "100% Certified Artisan Fair-Price",
+  "pricingMarketPriceRange": "Market Price Range ({min} – {max})",
+  "@pricingMarketPriceRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingBestMarginWinRate": "Best Margin & Win Rate",
+  "pricingLowCompetitor": "Low / Competitor",
+  "pricingRecommendedFairPrice": "Recommended Fair Price",
+  "pricingHighPremium": "High / Premium",
+  "pricingCostBreakdownTitle": "Cost Breakdown (Where does the money go?)",
+  "pricingCraftsmanshipTitle": "Craftsmanship & Raw Materials",
+  "pricingCraftsmanshipSubtitle": "Clay, glazes, kiln fire",
+  "pricingPlatformFeeTitle": "Platform & Safe Packaging Fee",
+  "pricingPlatformFeeSubtitle": "Platform & packing fee",
+  "pricingDirectProfitTitle": "Your Direct Profit in Pocket",
+  "pricingDirectProfitSubtitle": "Direct Profit in Your Pocket",
+  "pricingNetMargin": "{percent}% Net Margin",
+  "@pricingNetMargin": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pricingAiAdvisorTitle": "AI Business Advisor",
+  "pricingAiAdvisorMessage": "Festival demand is rising. ₹850 gives you a healthy ₹280 margin per item while staying 12% more competitive than machine-made alternatives.",
+  "pricingDemandLabel": "DEMAND",
+  "pricingDemandHigh": "High ↑",
+  "pricingDemandSubtitle": "Peak festive sales season",
+  "pricingGrowthLabel": "GROWTH",
+  "pricingGrowthSubtitle": "Vs. previous month",
+  "pricingConfirmedButton": "{price} Confirmed!",
+  "@pricingConfirmedButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingAcceptButton": "Accept Recommended {price}",
+  "@pricingAcceptButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingCustomVoiceButton": "Custom Price / Enter by Voice",
+  "pricingVoiceSheetTitle": "Speak Now",
+  "pricingVoiceSheetExample": "Ex: “Set price to 880 rupees”",
+  "pricingVoiceApplyButton": "Apply Custom Price ({price})",
+  "@pricingVoiceApplyButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
+}
+
+
+

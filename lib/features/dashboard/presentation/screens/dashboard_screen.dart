@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 
 import '../providers/dashboard_provider.dart';
@@ -20,12 +21,13 @@ class DashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(dashboardProvider);
+    final l10n = context.l10n;
 
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const ShilpkaarTopBar(
-        screenLabel: 'Home',
-        subtitle: 'Artisan Business Manager',
+      appBar: ShilpkaarTopBar(
+        screenLabel: l10n.navHome,
+        subtitle: l10n.appTagline,
       ),
 
       body: Stack(

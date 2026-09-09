@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 /// Hero Illustration & Main Tagline for Welcome Screen
 class WelcomeHeroSection extends StatelessWidget {
@@ -7,6 +8,8 @@ class WelcomeHeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Column(
       children: [
         // Artisan Illustration Card
@@ -59,10 +62,10 @@ class WelcomeHeroSection extends StatelessWidget {
         const SizedBox(height: 10),
 
         // Headline
-        const Text(
-          'Apni Kala ko Digital Banao',
+        Text(
+          l10n.welcomeHeroHeadline,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 21,
             fontWeight: FontWeight.w800,
             color: AppColors.deepRust,
@@ -72,12 +75,12 @@ class WelcomeHeroSection extends StatelessWidget {
         const SizedBox(height: 3),
 
         // Subtitle (1-2 size smaller: 10.5)
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.0),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Text(
-            'Voice-enabled marketplace for local artisans.\nList products & sell across marketplaces easily.',
+            l10n.welcomeHeroSubtitle,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w400,
               color: AppColors.deepBronze,

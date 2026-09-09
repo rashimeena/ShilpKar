@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 /// 3 Key Value Propositions / USP Cards matching the reference design.
 class WelcomePhilosophyCard extends StatelessWidget {
@@ -7,14 +8,16 @@ class WelcomePhilosophyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Column(
       children: [
         // Card 1: Voice Se List Karo
         _UspCard(
           icon: Icons.mic,
           iconBgColor: AppColors.warmTerracotta,
-          title: 'Voice Se List Karo',
-          subtitle: 'Just speak to add your products in seconds',
+          title: l10n.welcomeUsp1Title,
+          subtitle: l10n.welcomeUsp1Subtitle,
         ),
         const SizedBox(height: 10),
 
@@ -22,8 +25,8 @@ class WelcomePhilosophyCard extends StatelessWidget {
         _UspCard(
           icon: Icons.link,
           iconBgColor: AppColors.deepRust,
-          title: 'Ek Baar List Karo • Har Marketplace Par Becho',
-          subtitle: 'Connect to Amazon, Flipkart, Meesho & more instantly',
+          title: l10n.welcomeUsp2Title,
+          subtitle: l10n.welcomeUsp2Subtitle,
         ),
         const SizedBox(height: 10),
 
@@ -31,8 +34,8 @@ class WelcomePhilosophyCard extends StatelessWidget {
         _UspCard(
           icon: Icons.trending_up,
           iconBgColor: const Color(0xFFD97706),
-          title: 'Apna Business Badhao',
-          subtitle: 'Track orders, earnings and grow your sales',
+          title: l10n.welcomeUsp3Title,
+          subtitle: l10n.welcomeUsp3Subtitle,
         ),
       ],
     );

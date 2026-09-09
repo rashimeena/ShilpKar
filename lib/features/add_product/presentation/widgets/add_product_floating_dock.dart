@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/add_product_provider.dart';
 
 class AddProductFloatingDock extends ConsumerWidget {
@@ -10,6 +11,7 @@ class AddProductFloatingDock extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(addProductProvider);
+    final l10n = context.l10n;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -49,12 +51,12 @@ class AddProductFloatingDock extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    state.isListening ? 'Listening Voice...' : 'Tap & Speak',
+                    state.isListening ? l10n.listeningVoice : l10n.tapAndSpeak,
                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
                   ),
-                  const Text(
-                    '"Add new diya..."',
-                    style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                  Text(
+                    l10n.addNewDiyaHint,
+                    style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -72,11 +74,11 @@ class AddProductFloatingDock extends ConsumerWidget {
             ),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Draft saved successfully!'), backgroundColor: AppColors.deepRust),
+                SnackBar(content: Text(l10n.draftSavedSuccess), backgroundColor: AppColors.deepRust),
               );
               context.push('/ai-studio');
             },
-            child: const Text('Save Draft', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+            child: Text(l10n.saveDraft, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
           ),
         ],
       ),

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 class AddProductGuidanceBanner extends StatelessWidget {
   const AddProductGuidanceBanner({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -32,24 +35,24 @@ class AddProductGuidanceBanner extends StatelessWidget {
                       child: const Icon(Icons.auto_awesome, size: 12, color: AppColors.surfaceWhite),
                     ),
                     const SizedBox(width: 6),
-                    const Text(
-                      'ZERO TYPING LISTING',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.deepRust, letterSpacing: 0.5),
+                    Text(
+                      l10n.zeroTypingListing,
+                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.deepRust, letterSpacing: 0.5),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  'New Product',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
+                Text(
+                  l10n.newProduct,
+                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
                 ),
                 const SizedBox(height: 2),
                 RichText(
-                  text: const TextSpan(
-                    style: TextStyle(fontSize: 13, color: AppColors.deepBronze),
+                  text: TextSpan(
+                    style: const TextStyle(fontSize: 13, color: AppColors.deepBronze),
                     children: [
-                      TextSpan(text: 'Take a photo or speak details '),
-                      TextSpan(text: '• No typing required', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.deepRust)),
+                      TextSpan(text: l10n.takePhotoOrSpeak),
+                      TextSpan(text: l10n.noTypingRequired, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.deepRust)),
                     ],
                   ),
                 ),
@@ -62,9 +65,9 @@ class AddProductGuidanceBanner extends StatelessWidget {
               color: AppColors.warmSand,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Text(
-              '100% Easy',
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
+            child: Text(
+              l10n.hundredPercentEasy,
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
             ),
           ),
         ],

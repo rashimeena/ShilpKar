@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/aadhaar_provider.dart';
 
 /// Mic audio dialogue, Verification Badges, and "Verify Karein" CTA Action.
@@ -11,6 +12,7 @@ class AadhaarActionsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(aadhaarAuthProvider);
+    final l10n = context.l10n;
 
     return Column(
       children: [
@@ -65,7 +67,7 @@ class AadhaarActionsSection extends ConsumerWidget {
               // Dialogue Text
               Expanded(
                 child: Text(
-                  '"Aadhar verification se aap verified artisan ban jayenge. Isse aap Govt schemes ke liye eligible ho jayenge aur buyers ka trust badhega."',
+                  l10n.aadhaarVoiceDialogue,
                   style: TextStyle(
                     fontSize: 11.5,
                     fontStyle: FontStyle.italic,
@@ -100,13 +102,13 @@ class AadhaarActionsSection extends ConsumerWidget {
                   ),
                 ],
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.verified, size: 16, color: AppColors.forestGreen),
-                  SizedBox(width: 6),
+                  const Icon(Icons.verified, size: 16, color: AppColors.forestGreen),
+                  const SizedBox(width: 6),
                   Text(
-                    'Verified Artisan',
-                    style: TextStyle(
+                    l10n.aadhaarBadgeVerified,
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: AppColors.deepRust,
@@ -134,13 +136,13 @@ class AadhaarActionsSection extends ConsumerWidget {
                   ),
                 ],
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.account_balance_rounded, size: 16, color: Color(0xFFD97706)),
-                  SizedBox(width: 6),
+                  const Icon(Icons.account_balance_rounded, size: 16, color: Color(0xFFD97706)),
+                  const SizedBox(width: 6),
                   Text(
-                    'Govt Scheme Eligible',
-                    style: TextStyle(
+                    l10n.aadhaarBadgeGovtScheme,
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: AppColors.deepRust,
@@ -176,35 +178,35 @@ class AadhaarActionsSection extends ConsumerWidget {
                     }
                   },
             child: state.isLoading
-                ? const Row(
+                ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.surfaceWhite),
                       ),
-                      SizedBox(width: 10),
+                      const SizedBox(width: 10),
                       Text(
-                        'Verifying Aadhar...',
-                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                        l10n.aadhaarVerifying,
+                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                       ),
                     ],
                   )
-                : const Row(
+                : Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Verify Karein',
-                        style: TextStyle(
+                        l10n.aadhaarVerifyCta,
+                        style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                           color: AppColors.surfaceWhite,
                           letterSpacing: 0.5,
                         ),
                       ),
-                      SizedBox(width: 8),
-                      Icon(Icons.shield_outlined, size: 22, color: AppColors.surfaceWhite),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.shield_outlined, size: 22, color: AppColors.surfaceWhite),
                     ],
                   ),
           ),
@@ -218,7 +220,7 @@ class AadhaarActionsSection extends ConsumerWidget {
             const Icon(Icons.lock_rounded, size: 12, color: AppColors.deepBronze),
             const SizedBox(width: 4),
             Text(
-              'Your data is secure • 256-bit encrypted • UIDAI compliant',
+              l10n.aadhaarSecureFootnote,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 11,

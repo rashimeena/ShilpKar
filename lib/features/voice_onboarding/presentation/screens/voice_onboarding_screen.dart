@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 import '../providers/voice_onboarding_provider.dart';
 
@@ -20,15 +21,35 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
   late TextEditingController _craftController;
   late TextEditingController _locationController;
   late TextEditingController _expController;
+  bool _isInitialized = false;
+  Locale? _lastLocale;
 
   @override
   void initState() {
     super.initState();
-    // Default pre-populated values for seamless demo flow
-    _nameController = TextEditingController(text: 'Ramkishore Prajapati');
-    _craftController = TextEditingController(text: 'Terracotta & Clay Pottery');
-    _locationController = TextEditingController(text: 'Jaipur, Rajasthan');
-    _expController = TextEditingController(text: '12+ Years Master Artisan');
+    _nameController = TextEditingController();
+    _craftController = TextEditingController();
+    _locationController = TextEditingController();
+    _expController = TextEditingController();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final currentLocale = Localizations.localeOf(context);
+    final l10n = context.l10n;
+    final state = ref.read(voiceOnboardingProvider);
+
+    if (!_isInitialized || _lastLocale != currentLocale) {
+      if (!state.hasSpoken) {
+        _nameController.text = l10n.demoArtisanName;
+        _craftController.text = l10n.demoCraft;
+        _locationController.text = l10n.demoLocation;
+        _expController.text = l10n.demoExperience;
+      }
+      _lastLocale = currentLocale;
+      _isInitialized = true;
+    }
   }
 
   @override
@@ -43,6 +64,7 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(voiceOnboardingProvider);
+    final l10n = context.l10n;
 
     // Sync state if voice updated values
     if (state.hasSpoken) {
@@ -69,9 +91,9 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
       ),
       child: Scaffold(
         backgroundColor: AppColors.warmCream,
-        appBar: const ShilpkaarTopBar(
-          screenLabel: 'Voice Onboarding',
-          subtitle: 'Artisan Profile Setup',
+        appBar: ShilpkaarTopBar(
+          screenLabel: l10n.voiceOnboardingTitle,
+          subtitle: l10n.voiceOnboardingSubtitle,
         ),
         body: Container(
           color: AppColors.warmCream,
@@ -131,7 +153,8 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                             // Glowing Mic Button
                             GestureDetector(
                               onTap: () {
-                                ref.read(voiceOnboardingProvider.notifier).toggleListening();
+                                final langCode = Localizations.localeOf(context).languageCode;
+                                ref.read(voiceOnboardingProvider.notifier).toggleListening(languageCode: langCode);
                               },
                               child: AnimatedContainer(
                                 duration: const Duration(milliseconds: 300),
@@ -161,8 +184,9 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                             // Title
                             Text(
                               state.isListening
-                                  ? 'सुन रहा हूँ... बोलिये'
-                                  : (state.hasSpoken ? 'Voice Recorded! Fields Filled' : 'Bolkar Profile Fill Karein'),
+                                  ? l10n.voiceProfileTitleListening
+                                  : (state.hasSpoken ? l10n.voiceProfileTitleRecorded : l10n.voiceProfileTitle),
+                              textAlign: TextAlign.center,
                               style: const TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w800,
@@ -175,8 +199,8 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                             // Subtitle instruction
                             Text(
                               state.isListening
-                                  ? 'Speaking details... (Name, Craft, City)'
-                                  : 'Tap mic & say: "Mera naam Ramkishore hai, Jaipur se hu, pottery banata hu"',
+                                  ? l10n.voiceProfileHintListening
+                                  : l10n.voiceProfileHint,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 12,
@@ -213,9 +237,9 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'Voice Auto-Filled Profile',
-                            style: TextStyle(
+                          Text(
+                            l10n.voiceAutoFilledHeader,
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                               color: AppColors.deepRust,
@@ -227,13 +251,13 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                               color: AppColors.forestGreen.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Row(
+                            child: Row(
                               children: [
-                                Icon(Icons.check_circle, size: 13, color: AppColors.forestGreen),
-                                SizedBox(width: 4),
+                                const Icon(Icons.check_circle, size: 13, color: AppColors.forestGreen),
+                                const SizedBox(width: 4),
                                 Text(
-                                  'Auto-filled ✓',
-                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
+                                  l10n.autoFilledCheck,
+                                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
                                 ),
                               ],
                             ),
@@ -244,7 +268,7 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
 
                       // ── 2. Profile Input Fields ──
                       _ProfileInputField(
-                        label: 'Artisan Name',
+                        label: l10n.artisanNameLabel,
                         icon: Icons.person_outline_rounded,
                         controller: _nameController,
                         onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateArtisanName(v),
@@ -252,7 +276,7 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                       const SizedBox(height: 12),
 
                       _ProfileInputField(
-                        label: 'Craft & Artform',
+                        label: l10n.craftAndArtformLabel,
                         icon: Icons.palette_outlined,
                         controller: _craftController,
                         onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateCraftCategory(v),
@@ -260,7 +284,7 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                       const SizedBox(height: 12),
 
                       _ProfileInputField(
-                        label: 'City & State',
+                        label: l10n.cityAndStateLabel,
                         icon: Icons.location_on_outlined,
                         controller: _locationController,
                         onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateLocation(v),
@@ -268,7 +292,7 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                       const SizedBox(height: 12),
 
                       _ProfileInputField(
-                        label: 'Craft Experience',
+                        label: l10n.craftExperienceLabel,
                         icon: Icons.workspace_premium_outlined,
                         controller: _expController,
                         onChanged: (v) => ref.read(voiceOnboardingProvider.notifier).updateExperience(v),
@@ -292,15 +316,15 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                           onPressed: () {
                             context.go('/dashboard');
                           },
-                          child: const Row(
+                          child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Flexible(
                                 child: Text(
-                                  "Yes, That's Correct",
+                                  l10n.yesCorrectCta,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.surfaceWhite,
@@ -308,8 +332,8 @@ class _VoiceOnboardingScreenState extends ConsumerState<VoiceOnboardingScreen> {
                                   ),
                                 ),
                               ),
-                              SizedBox(width: 8),
-                              Icon(Icons.arrow_forward_rounded, size: 20),
+                              const SizedBox(width: 8),
+                              const Icon(Icons.arrow_forward_rounded, size: 20),
                             ],
                           ),
                         ),

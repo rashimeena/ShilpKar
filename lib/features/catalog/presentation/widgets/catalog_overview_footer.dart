@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 /// Sticky bottom footer bar matching reference mockup.
 class CatalogOverviewFooter extends StatelessWidget {
@@ -8,6 +9,8 @@ class CatalogOverviewFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Container(
       color: AppColors.warmCream,
       child: SafeArea(
@@ -44,9 +47,9 @@ class CatalogOverviewFooter extends StatelessWidget {
                     onPressed: () {
                       context.push('/product-details');
                     },
-                    child: const Text(
-                      'Bulk Edit',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.bulkEdit,
+                      style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
                         color: AppColors.deepRust,
@@ -75,23 +78,23 @@ class CatalogOverviewFooter extends StatelessWidget {
                     onPressed: () {
                       context.push('/buyer-match');
                     },
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Flexible(
                           child: Text(
-                            'Sync to Marketplaces',
+                            l10n.syncToMarketplaces,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
                               color: AppColors.surfaceWhite,
                             ),
                           ),
                         ),
-                        SizedBox(width: 4),
-                        Icon(Icons.arrow_forward_rounded, size: 18),
+                        const SizedBox(width: 4),
+                        const Icon(Icons.arrow_forward_rounded, size: 18),
                       ],
                     ),
                   ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import 'package:shilpkar/core/utils/currency_formatter.dart';
 import '../providers/smart_pricing_provider.dart';
 
@@ -13,6 +14,7 @@ class PricingActionButtons extends ConsumerWidget {
     final notifier = ref.read(smartPricingProvider.notifier);
     final isAccepted = state.isPriceAccepted;
     final activePrice = state.activePrice;
+    final l10n = context.l10n;
 
     return Column(
       children: [
@@ -46,14 +48,18 @@ class PricingActionButtons extends ConsumerWidget {
                   size: 24,
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  isAccepted
-                      ? '${CurrencyFormatter.formatRupee(activePrice)} Confirmed!'
-                      : 'Accept Recommended ${CurrencyFormatter.formatRupee(activePrice)}',
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.surfaceWhite,
+                Flexible(
+                  child: Text(
+                    isAccepted
+                        ? l10n.pricingConfirmedButton(CurrencyFormatter.formatRupee(activePrice))
+                        : l10n.pricingAcceptButton(CurrencyFormatter.formatRupee(activePrice)),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.surfaceWhite,
+                    ),
                   ),
                 ),
               ],
@@ -96,12 +102,16 @@ class PricingActionButtons extends ConsumerWidget {
                   child: const Icon(Icons.mic, size: 16, color: AppColors.surfaceWhite),
                 ),
                 const SizedBox(width: 8),
-                const Text(
-                  'Custom Price / Enter by Voice',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.deepBronze,
+                Flexible(
+                  child: Text(
+                    l10n.pricingCustomVoiceButton,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.deepBronze,
+                    ),
                   ),
                 ),
               ],

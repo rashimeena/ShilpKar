@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 
 import '../providers/add_product_provider.dart';
@@ -21,12 +22,13 @@ class AddProductScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(addProductProvider);
+    final l10n = context.l10n;
 
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const ShilpkaarTopBar(
-        screenLabel: 'Add',
-        subtitle: 'Zero-Typing Voice Product Listing',
+      appBar: ShilpkaarTopBar(
+        screenLabel: l10n.navAdd,
+        subtitle: l10n.addProductSubtitle,
       ),
       body: SafeArea(
         child: Stack(

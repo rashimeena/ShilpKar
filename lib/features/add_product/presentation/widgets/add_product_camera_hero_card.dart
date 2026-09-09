@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/add_product_provider.dart';
 
 class AddProductCameraHeroCard extends ConsumerWidget {
@@ -8,11 +9,13 @@ class AddProductCameraHeroCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+
     return InkWell(
       onTap: () {
         ref.read(addProductProvider.notifier).selectPhoto('sample_diya.jpg');
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Photo Captured! Clear light detected.'), backgroundColor: AppColors.deepRust),
+          SnackBar(content: Text(l10n.photoCapturedFeedback), backgroundColor: AppColors.deepRust),
         );
       },
       borderRadius: BorderRadius.circular(20),
@@ -63,15 +66,15 @@ class AddProductCameraHeroCard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 14),
-            const Text(
-              'TAKE PHOTO',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
+            Text(
+              l10n.takePhoto,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
             ),
             const SizedBox(height: 4),
-            const Text(
-              'Take a photo of your handcrafted product',
+            Text(
+              l10n.takePhotoDesc,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.deepRust),
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.deepRust),
             ),
             const SizedBox(height: 14),
 
@@ -87,13 +90,15 @@ class AddProductCameraHeroCard extends ConsumerWidget {
                 children: [
                   const Icon(Icons.wb_sunny, size: 18, color: AppColors.deepRust),
                   const SizedBox(width: 8),
-                  RichText(
-                    text: const TextSpan(
-                      style: TextStyle(fontSize: 12, color: AppColors.deepBronze),
-                      children: [
-                        TextSpan(text: 'Clear photo in good light gives '),
-                        TextSpan(text: '3x better sales', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.deepRust)),
-                      ],
+                  Flexible(
+                    child: RichText(
+                      text: TextSpan(
+                        style: const TextStyle(fontSize: 12, color: AppColors.deepBronze),
+                        children: [
+                          TextSpan(text: l10n.photoLightHint1),
+                          TextSpan(text: l10n.photoLightHint2, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.deepRust)),
+                        ],
+                      ),
                     ),
                   ),
                 ],

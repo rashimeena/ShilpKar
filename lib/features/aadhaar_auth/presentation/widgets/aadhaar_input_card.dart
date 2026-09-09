@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/aadhaar_provider.dart';
 
 /// Aadhaar Number & 6-Digit OTP Input Card matching the reference design.
@@ -42,18 +43,19 @@ class _AadhaarInputCardState extends ConsumerState<AadhaarInputCard> {
   @override
   Widget build(BuildContext context) {
     ref.watch(aadhaarAuthProvider);
+    final l10n = context.l10n;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // ── 1. Aadhaar Number Field ──
-        const Row(
+        Row(
           children: [
-            Icon(Icons.shield_outlined, size: 18, color: AppColors.deepRust),
-            SizedBox(width: 6),
+            const Icon(Icons.shield_outlined, size: 18, color: AppColors.deepRust),
+            const SizedBox(width: 6),
             Text(
-              'Aadhar Number',
-              style: TextStyle(
+              l10n.aadhaarNumberLabel,
+              style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: AppColors.deepRust,
@@ -107,7 +109,7 @@ class _AadhaarInputCardState extends ConsumerState<AadhaarInputCard> {
                     disabledBorder: InputBorder.none,
                     errorBorder: InputBorder.none,
                     contentPadding: EdgeInsets.zero,
-                    hintText: 'Enter 12-digit Aadhaar Number',
+                    hintText: l10n.aadhaarNumberHint,
                     hintStyle: TextStyle(
                       fontSize: 13.5,
                       letterSpacing: 0,
@@ -154,9 +156,9 @@ class _AadhaarInputCardState extends ConsumerState<AadhaarInputCard> {
                   color: AppColors.deepRust,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Text(
-                  'OTP Verification',
-                  style: TextStyle(
+                child: Text(
+                  l10n.aadhaarOtpVerification,
+                  style: const TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.warmCream,
@@ -168,7 +170,7 @@ class _AadhaarInputCardState extends ConsumerState<AadhaarInputCard> {
 
               // Description
               Text(
-                'We sent 6-digit OTP to your Aadhar linked mobile ••••••• 7845',
+                l10n.aadhaarOtpSentMessage,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,
@@ -239,7 +241,7 @@ class _AadhaarInputCardState extends ConsumerState<AadhaarInputCard> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Resend OTP in ',
+                    l10n.aadhaarResendOtpIn,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,

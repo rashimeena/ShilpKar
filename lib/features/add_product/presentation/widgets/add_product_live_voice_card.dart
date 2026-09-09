@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
-import '../providers/add_product_provider.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 class AddProductLiveVoiceCard extends ConsumerWidget {
   const AddProductLiveVoiceCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(addProductProvider);
+    final l10n = context.l10n;
+    final isHi = Localizations.localeOf(context).languageCode == 'hi';
 
     return Container(
       width: double.infinity,
@@ -42,9 +43,9 @@ class AddProductLiveVoiceCard extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  const Text(
-                    'AI VOICE ASSISTING • ACTIVE',
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.deepRust, letterSpacing: 0.5),
+                  Text(
+                    l10n.aiVoiceAssisting,
+                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.deepRust, letterSpacing: 0.5),
                   ),
                 ],
               ),
@@ -54,7 +55,7 @@ class AddProductLiveVoiceCard extends ConsumerWidget {
                   color: AppColors.surfaceSubtle,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text('English', style: TextStyle(fontSize: 11, color: AppColors.deepBronze, fontWeight: FontWeight.bold)),
+                child: Text(l10n.activeLangBadge, style: const TextStyle(fontSize: 11, color: AppColors.deepBronze, fontWeight: FontWeight.bold)),
               ),
             ],
           ),
@@ -104,9 +105,9 @@ class AddProductLiveVoiceCard extends ConsumerWidget {
                   }),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Listening... please speak',
-                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary, fontWeight: FontWeight.w600),
+                Text(
+                  l10n.listeningPleaseSpeak,
+                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -130,12 +131,12 @@ class AddProductLiveVoiceCard extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        state.transcript,
+                        l10n.demoVoiceTranscript,
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        state.subtitleNote,
+                        l10n.demoVoiceNote,
                         style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: AppColors.textSecondary),
                       ),
                     ],
@@ -151,9 +152,9 @@ class AddProductLiveVoiceCard extends ConsumerWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _buildTag(icon: Icons.sell_outlined, label: 'Item: ${state.extractedTags['Item']}'),
-              _buildTag(icon: Icons.straighten, label: 'Size: ${state.extractedTags['Size']}'),
-              _buildTag(icon: Icons.currency_rupee, label: 'Price: ${state.extractedTags['Price']}', isGold: true),
+              _buildTag(icon: Icons.sell_outlined, label: l10n.tagItem(isHi ? l10n.itemClayDiya : 'Clay Diya')),
+              _buildTag(icon: Icons.straighten, label: l10n.tagSize(isHi ? l10n.sizeSixInch : '6 Inch')),
+              _buildTag(icon: Icons.currency_rupee, label: l10n.tagPrice('₹850'), isGold: true),
             ],
           ),
           const SizedBox(height: 16),
@@ -161,22 +162,22 @@ class AddProductLiveVoiceCard extends ConsumerWidget {
           // AI Status Indicators Stepper
           _buildStepRow(
             stepNumber: '1',
-            label: '1. Listening... (Voice captured)',
-            status: 'Done ✓',
+            label: l10n.step1Label,
+            status: l10n.step1Status,
             isDone: true,
           ),
           const SizedBox(height: 8),
           _buildStepRow(
             stepNumber: '2',
-            label: '2. Understanding product (AI analyzing...)',
-            status: 'In Progress ⏳',
+            label: l10n.step2Label,
+            status: l10n.step2Status,
             isInProgress: true,
           ),
           const SizedBox(height: 8),
           _buildStepRow(
             stepNumber: '3',
-            label: '3. Creating listing (Adding to catalog)...',
-            status: 'Pending',
+            label: l10n.step3Label,
+            status: l10n.step3Status,
             isPending: true,
           ),
         ],

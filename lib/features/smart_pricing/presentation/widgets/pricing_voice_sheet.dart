@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/smart_pricing_provider.dart';
 
 class PricingVoiceSheet extends ConsumerStatefulWidget {
@@ -32,6 +33,7 @@ class _PricingVoiceSheetState extends ConsumerState<PricingVoiceSheet>
   @override
   Widget build(BuildContext context) {
     final notifier = ref.read(smartPricingProvider.notifier);
+    final l10n = context.l10n;
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -65,13 +67,13 @@ class _PricingVoiceSheetState extends ConsumerState<PricingVoiceSheet>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.mic, size: 28, color: AppColors.deepRust),
-                  SizedBox(width: 8),
+                  const Icon(Icons.mic, size: 28, color: AppColors.deepRust),
+                  const SizedBox(width: 8),
                   Text(
-                    'बोलिए / Speak Now',
-                    style: TextStyle(
+                    l10n.pricingVoiceSheetTitle,
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppColors.deepBronze,
@@ -84,7 +86,7 @@ class _PricingVoiceSheetState extends ConsumerState<PricingVoiceSheet>
                 icon: Container(
                   width: 32,
                   height: 32,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: AppColors.warmCream,
                     shape: BoxShape.circle,
                   ),
@@ -96,11 +98,11 @@ class _PricingVoiceSheetState extends ConsumerState<PricingVoiceSheet>
 
           const SizedBox(height: 8),
 
-          const Align(
+          Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              'उदा: “मेरी कीमत 880 रुपये रखो” / “Set price to 880 rupees”',
-              style: TextStyle(
+              l10n.pricingVoiceSheetExample,
+              style: const TextStyle(
                 fontSize: 13,
                 color: AppColors.textSecondary,
               ),
@@ -160,17 +162,21 @@ class _PricingVoiceSheetState extends ConsumerState<PricingVoiceSheet>
                   ),
                 ],
               ),
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.done, color: AppColors.surfaceWhite, size: 22),
-                  SizedBox(width: 8),
-                  Text(
-                    'लागू करें / Apply Custom Price (₹880)',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.surfaceWhite,
+                  const Icon(Icons.done, color: AppColors.surfaceWhite, size: 22),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      l10n.pricingVoiceApplyButton('₹880'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.surfaceWhite,
+                      ),
                     ),
                   ),
                 ],

@@ -1,31 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 class DashboardProductsSection extends StatelessWidget {
   const DashboardProductsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Your Products',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
+            Text(
+              l10n.yourProducts,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
             ),
             InkWell(
               onTap: () => context.push('/catalog'),
-              child: const Row(
+              child: Row(
                 children: [
                   Text(
-                    'See all',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepRust),
+                    l10n.seeAll,
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepRust),
                   ),
-                  SizedBox(width: 2),
-                  Icon(Icons.arrow_forward, size: 14, color: AppColors.deepRust),
+                  const SizedBox(width: 2),
+                  const Icon(Icons.arrow_forward, size: 14, color: AppColors.deepRust),
                 ],
               ),
             ),
@@ -37,15 +40,15 @@ class DashboardProductsSection extends StatelessWidget {
         _buildProductCard(
           context: context,
           imagePath: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDqOC09xjapVBx6bxVXJV4iT7MyD5LD8uQB2wGfDWXfiovtxy-e6JMGyTwacj5sq-FjZQAg3h3Kn-8FmJh0RBZKeyYjg5TyaUdIhedY4W1M06xzWfV3Tm8jLvBXkk1bcA7ASUHP0DUZJLQ9qdxNqlZCNSHLF9XJlB8wH7QQdHI57x2E_qcZpU2u4JH4n6sig8NHZ-N59s8i_xRfxvsLdr4xy_YqWfO2bBxc7tPDj9eEa9OEAGf_4TAt',
-          title: 'Handcrafted Clay Diya',
+          title: l10n.productClayDiyaTitle,
           price: '₹850',
-          subtitle: 'Pure cotton handloom stole',
-          badgeLabel: 'In Stock',
+          subtitle: l10n.productClayDiyaSubtitle,
+          badgeLabel: l10n.inStock,
           badgeBgColor: AppColors.warmSand,
           badgeTextColor: AppColors.deepBronze,
           badgeIcon: Icons.check_circle,
-          stockLeft: '8 left',
-          viewsCount: '12 views',
+          stockLeft: l10n.itemsLeft(8),
+          viewsCount: l10n.viewsCount(12),
         ),
         const SizedBox(height: 10),
 
@@ -53,15 +56,15 @@ class DashboardProductsSection extends StatelessWidget {
         _buildProductCard(
           context: context,
           imagePath: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC7WCg5xt-VDfZJIVBANPYat4s0Ln3lRfpWdBZWXjIUyKfHbkFyGHzxwFpgGleOkuTrIYLODY1-MqqiOv9h1MahskInHQO_DTt-ueyuNuYVluuBCmfPrBVeJhx7pnIDcjR3OzjNWktEfROagX7LJBFgZJmJkgQKNRGL-lA40eO2VQIJN84mItuBxEnbvD-2Zj-oB7OKJC7RPOu0MfmMbDBHXOYwSha6fGVTq8VnixsB0m7JQ6p0p-mn',
-          title: 'Handwoven Stole',
+          title: l10n.productHandwovenStoleTitle,
           price: '₹1,200',
-          subtitle: 'Pure cotton handloom stole',
-          badgeLabel: 'Low Stock',
+          subtitle: l10n.productHandwovenStoleSubtitle,
+          badgeLabel: l10n.lowStock,
           badgeBgColor: AppColors.error.withValues(alpha: 0.15),
           badgeTextColor: AppColors.error,
           badgeIcon: Icons.warning_amber_rounded,
-          stockLeft: '2 left',
-          viewsCount: '5 views',
+          stockLeft: l10n.itemsLeft(2),
+          viewsCount: l10n.viewsCount(5),
         ),
       ],
     );
@@ -212,8 +215,9 @@ class DashboardProductsSection extends StatelessWidget {
               icon: const Icon(Icons.share, size: 18, color: AppColors.deepRust),
               padding: EdgeInsets.zero,
               onPressed: () {
+                final l10n = context.l10n;
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Sharing $title on WhatsApp!'), backgroundColor: AppColors.deepRust),
+                  SnackBar(content: Text(l10n.sharingOnWhatsapp(title)), backgroundColor: AppColors.deepRust),
                 );
               },
             ),

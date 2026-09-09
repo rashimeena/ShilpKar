@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 import '../providers/smart_pricing_provider.dart';
 import '../widgets/pricing_top_banner.dart';
@@ -19,12 +20,13 @@ class SmartPricingScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(smartPricingProvider);
+    final l10n = context.l10n;
 
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const ShilpkaarTopBar(
-        screenLabel: 'Pricing',
-        subtitle: 'Smart AI Price Optimizer',
+      appBar: ShilpkaarTopBar(
+        screenLabel: l10n.pricingTitle,
+        subtitle: l10n.pricingSubtitle,
       ),
       body: Stack(
         children: [

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
-/// Greeting card: "नमस्ते, राजेश!" with artisan texture background.
+/// Greeting card: "नमस्ते, राजेश!" / "Hello, Rajesh!" with artisan texture background.
 /// Matches the reference homescreen warm card design.
 class DashboardGreetingBar extends StatelessWidget {
   final String artisanName;
@@ -13,6 +14,12 @@ class DashboardGreetingBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    final displayName = artisanName.isEmpty || artisanName == 'Rajesh'
+        ? l10n.defaultArtisanName
+        : artisanName;
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -64,7 +71,7 @@ class DashboardGreetingBar extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'नमस्ते, $artisanName!',
+                          '${l10n.greetingHello}, $displayName!',
                           style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
@@ -73,9 +80,9 @@ class DashboardGreetingBar extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 2),
-                        const Text(
-                          'Good Morning • Let\'s grow your craft today',
-                          style: TextStyle(
+                        Text(
+                          l10n.greetingSub,
+                          style: const TextStyle(
                             fontSize: 12,
                             color: AppColors.deepBronze,
                             fontWeight: FontWeight.w600,

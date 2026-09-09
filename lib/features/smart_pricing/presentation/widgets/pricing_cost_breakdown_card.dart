@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import 'package:shilpkar/core/utils/currency_formatter.dart';
 import '../providers/smart_pricing_provider.dart';
 
@@ -14,6 +15,7 @@ class PricingCostBreakdownCard extends ConsumerWidget {
     final packagingCost = state.packagingCost;
     final profit = state.profitMargin;
     final marginPercent = state.marginPercentage;
+    final l10n = context.l10n;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -31,16 +33,18 @@ class PricingCostBreakdownCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Icon(Icons.account_balance_wallet, size: 22, color: AppColors.deepRust),
-              SizedBox(width: 8),
-              Text(
-                'Cost Breakdown (Where does the money go?)',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.deepBronze,
+              const Icon(Icons.account_balance_wallet, size: 22, color: AppColors.deepRust),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.pricingCostBreakdownTitle,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.deepBronze,
+                  ),
                 ),
               ),
             ],
@@ -70,19 +74,19 @@ class PricingCostBreakdownCard extends ConsumerWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(
-                        'Craftsmanship & Raw Materials',
-                        style: TextStyle(
+                        l10n.pricingCraftsmanshipTitle,
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
                           color: AppColors.deepBronze,
                         ),
                       ),
-                      SizedBox(height: 2),
+                      const SizedBox(height: 2),
                       Text(
-                        'Clay, glazes, kiln fire',
-                        style: TextStyle(
+                        l10n.pricingCraftsmanshipSubtitle,
+                        style: const TextStyle(
                           fontSize: 11,
                           color: AppColors.textSecondary,
                         ),
@@ -126,19 +130,19 @@ class PricingCostBreakdownCard extends ConsumerWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(
-                        'Platform & Safe Packaging Fee',
-                        style: TextStyle(
+                        l10n.pricingPlatformFeeTitle,
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
                           color: AppColors.deepBronze,
                         ),
                       ),
-                      SizedBox(height: 2),
+                      const SizedBox(height: 2),
                       Text(
-                        'Platform & packing fee',
-                        style: TextStyle(
+                        l10n.pricingPlatformFeeSubtitle,
+                        style: const TextStyle(
                           fontSize: 11,
                           color: AppColors.textSecondary,
                         ),
@@ -189,19 +193,19 @@ class PricingCostBreakdownCard extends ConsumerWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(
-                        'Your Direct Profit in Pocket',
-                        style: TextStyle(
+                        l10n.pricingDirectProfitTitle,
+                        style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: AppColors.surfaceWhite,
                         ),
                       ),
-                      SizedBox(height: 2),
+                      const SizedBox(height: 2),
                       Text(
-                        'Direct Profit in Your Pocket',
-                        style: TextStyle(
+                        l10n.pricingDirectProfitSubtitle,
+                        style: const TextStyle(
                           fontSize: 11,
                           color: AppColors.warmSand,
                         ),
@@ -221,7 +225,7 @@ class PricingCostBreakdownCard extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      '$marginPercent% Net Margin',
+                      l10n.pricingNetMargin(marginPercent),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,

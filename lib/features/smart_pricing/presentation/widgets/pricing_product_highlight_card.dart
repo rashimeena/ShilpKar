@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import 'package:shilpkar/core/utils/currency_formatter.dart';
 import '../providers/smart_pricing_provider.dart';
 
@@ -14,6 +15,7 @@ class PricingProductHighlightCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(smartPricingProvider);
     final activePrice = state.activePrice;
+    final l10n = context.l10n;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -52,31 +54,31 @@ class PricingProductHighlightCard extends ConsumerWidget {
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text(
-                      'PRODUCT',
-                      style: TextStyle(
+                      l10n.pricingProductLabel,
+                      style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.0,
                         color: AppColors.textSecondary,
                       ),
                     ),
-                    SizedBox(height: 2),
+                    const SizedBox(height: 2),
                     Text(
-                      'Handcrafted Terracotta Carved Pot Set (4 pcs)',
+                      l10n.pricingProductTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         color: AppColors.deepBronze,
                       ),
                     ),
-                    SizedBox(height: 2),
+                    const SizedBox(height: 2),
                     Text(
-                      'Terracotta Carved Pot Set (4 pcs)',
-                      style: TextStyle(
+                      l10n.pricingProductCategory,
+                      style: const TextStyle(
                         fontSize: 12,
                         color: AppColors.textMuted,
                       ),
@@ -113,14 +115,14 @@ class PricingProductHighlightCard extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.local_fire_department, size: 16, color: AppColors.surfaceWhite),
-                      SizedBox(width: 4),
+                      const Icon(Icons.local_fire_department, size: 16, color: AppColors.surfaceWhite),
+                      const SizedBox(width: 4),
                       Text(
-                        'HIGH FESTIVAL DEMAND',
-                        style: TextStyle(
+                        l10n.pricingHighFestivalDemand,
+                        style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.5,
@@ -143,9 +145,9 @@ class PricingProductHighlightCard extends ConsumerWidget {
                     letterSpacing: -1,
                   ),
                 ),
-                const Text(
-                  'per piece',
-                  style: TextStyle(
+                Text(
+                  l10n.pricingPerPiece,
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textSecondary,
@@ -155,17 +157,19 @@ class PricingProductHighlightCard extends ConsumerWidget {
                 const SizedBox(height: 12),
 
                 // Fair price verification indicator
-                const Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.verified, size: 18, color: AppColors.deepBronze),
-                    SizedBox(width: 6),
-                    Text(
-                      '100% Certified Artisan Fair-Price',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.deepBronze,
+                    const Icon(Icons.verified, size: 18, color: AppColors.deepBronze),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        l10n.pricingFairPriceCertified,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.deepBronze,
+                        ),
                       ),
                     ),
                   ],

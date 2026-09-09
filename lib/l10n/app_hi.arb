@@ -1,0 +1,358 @@
+{
+  "@@locale": "hi",
+  "appName": "शिल्पकार",
+  "appTagline": "कारीगर बिजनेस मैनेजर",
+  "languageHindi": "हिंदी • Hindi",
+  "languageEnglish": "English",
+  "language": "भाषा",
+  "save": "सहेजें",
+  "cancel": "रद्द करें",
+  "back": "वापस",
+  "continueText": "आगे बढ़ें",
+  "seeAll": "सब देखें",
+  "active": "सक्रिय",
+  "synced": "सिंक किया गया",
+
+  "navHome": "होम",
+  "navProducts": "उत्पाद",
+  "navAdd": "जोड़ें",
+  "navInsights": "इनसाइट्स",
+  "navProfile": "प्रोफाइल",
+
+  "welcomeBrandPrefix": "शिल्प",
+  "welcomeBrandSuffix": "kaar",
+  "welcomeHeroHeadline": "अपनी कला को डिजिटल बनाओ",
+  "welcomeHeroSubtitle": "स्थानीय कारीगरों के लिए आवाज़-आधारित बाज़ार।\nआसानी से उत्पाद लिस्ट करें और विभिन्न बाज़ारों में बेचें।",
+  "welcomeUsp1Title": "बोलकर लिस्ट करें",
+  "welcomeUsp1Subtitle": "बस बोलें और कुछ ही सेकंडों में उत्पाद जोड़ें",
+  "welcomeUsp2Title": "एक बार लिस्ट करें • हर बाज़ार में बेचें",
+  "welcomeUsp2Subtitle": "अमेज़न, फ्लिपकार्ट, मीशो आदि से तुरंत जुड़ें",
+  "welcomeUsp3Title": "अपना व्यवसाय बढ़ाएं",
+  "welcomeUsp3Subtitle": "ऑर्डर व कमाई ट्रैक करें और अपनी बिक्री बढ़ाएं",
+  "welcomeStartButton": "शुरू करें",
+  "welcomeAlreadyAccount": "क्या पहले से खाता है? ",
+  "welcomeLogin": "लॉगिन करें",
+
+  "aadhaarAuthTitle": "आधार सत्यापन",
+  "aadhaarTrustTitle": "अपना आधार सत्यापित करें",
+  "aadhaarTrustSubtitle": "सत्यापित कारीगर बनने के लिए त्वरित और सुरक्षित सत्यापन",
+  "aadhaarNumberLabel": "आधार नंबर",
+  "aadhaarNumberHint": "12-अंकों का आधार नंबर दर्ज करें",
+  "aadhaarOtpVerification": "ओटीपी सत्यापन",
+  "aadhaarOtpSentMessage": "हमने आपके आधार से जुड़े मोबाइल पर 6-अंकों का ओटीपी भेजा है ••••••• 7845",
+  "aadhaarResendOtpIn": "ओटीपी पुनः भेजें ",
+  "aadhaarVoiceDialogue": "\"आधार सत्यापन से आप एक सत्यापित कारीगर बन जाएंगे। इससे आप सरकारी योजनाओं के पात्र होंगे और खरीदारों का विश्वास बढ़ेगा।\"",
+  "aadhaarBadgeVerified": "सत्यापित कारीगर",
+  "aadhaarBadgeGovtScheme": "सरकारी योजना पात्र",
+  "aadhaarVerifyCta": "सत्यापित करें",
+  "aadhaarVerifying": "आधार सत्यापित हो रहा है...",
+  "aadhaarSecureFootnote": "आपका डेटा सुरक्षित है • 256-बिट एन्क्रिप्टेड • UIDAI अनुरूप",
+
+  "verificationSuccessTitle": "बधाई हो!\nआप एक सत्यापित कारीगर हैं",
+  "verificationSuccessSubtitle": "आपकी कारीगर पहचान UIDAI आधार सुरक्षित गेटवे द्वारा सफलतापूर्वक सत्यापित हो गई है।",
+  "verificationCompleteBadge": "सत्यापन पूर्ण",
+  "aadhaarVerifiedTitle": "आधार सत्यापित!",
+  "aadhaarVerifiedSubtitle": "आपका आधार सफलतापूर्वक सत्यापित हो गया है।",
+  "artisanNameLabel": "कारीगर का नाम",
+  "artisanIdLabel": "कारीगर आईडी",
+  "verificationStatusLabel": "सत्यापन स्थिति",
+  "verifiedStatus": "सत्यापित ✓",
+  "artisanVoiceSetupCta": "आवाज़ से प्रोफाइल बनाएं",
+  "viewVerifiedProfile": "सत्यापित प्रोफाइल देखें",
+  "shareOnWhatsApp": "व्हाट्सएप पर शेयर करें",
+  "badgeLinkCopiedMessage": "व्हाट्सएप पर शेयर करने के लिए सत्यापित बैज लिंक कॉपी किया गया!",
+  "badgeLinkCopiedShort": "लिंक कॉपी हो गया!",
+  "verificationIdLabel": "कारीगर पहचान संख्या",
+  "verificationSchemeLabel": "सरकारी योजना स्थिति",
+  "verificationEligible": "पीएम विश्वकर्मा के लिए पात्र",
+  "verificationSetupVoiceCta": "आवाज़ से प्रोफाइल बनाएं",
+  "verificationDashboardCta": "डैशबोर्ड पर जाएं",
+
+  "greetingHello": "नमस्ते",
+  "greetingSub": "शुभ प्रभात • आज अपने शिल्प व्यवसाय को आगे बढ़ाएं",
+  "heroVoiceTitle": "बोलकर लिस्ट करें",
+  "heroVoiceSubtitle": "आवाज़ से अपना उत्पाद जोड़ने के लिए टैप करें या बोलें",
+  "heroVoiceListening": "सुन रहा हूँ... कृपया बोलें",
+  "heroVoiceListeningTitle": "सुन रहा हूँ...",
+  "orders": "ऑर्डर",
+  "earnings": "कमाई",
+  "stores": "स्टोर्स",
+  "ordersToday": "आज +3",
+  "earningsThisWeek": "इस हफ्ते +₹1.2k",
+  "autoSyncing": "ऑटो-सिंक हो रहा है",
+  "yourProducts": "आपके उत्पाद",
+  "inStock": "स्टॉक में",
+  "lowStock": "कम स्टॉक",
+  "itemsLeft": "{count} बचे हैं",
+  "@itemsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewsCount": "{count} बार देखा गया",
+  "@viewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "marketplaceConnections": "मार्केटप्लेस कनेक्शन",
+  "artisanTipTitle": "कारीगर सुझाव",
+  "artisanTipDesc": "स्क्रीन छुए बिना अपने दैनिक ऑर्डर देखने के लिए कभी भी \"आज का बहीखाता\" बोलें।",
+  "defaultArtisanName": "राजेश",
+  "productClayDiyaTitle": "हस्तनिर्मित मिट्टी का दीया",
+  "productClayDiyaSubtitle": "प्राकृतिक मिट्टी से निर्मित पारंपरिक दीया",
+  "productHandwovenStoleTitle": "हथकरघा स्टोल",
+  "productHandwovenStoleSubtitle": "शुद्ध सूती हथकरघा हस्तकला शॉल",
+  "sharingOnWhatsapp": "व्हाट्सएप पर {product} शेयर कर रहे हैं!",
+  "@sharingOnWhatsapp": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "amazonSubtitle": "8 उत्पाद सक्रिय • ऑटो-सिंक चालू",
+  "flipkartSubtitle": "5 उत्पाद सक्रिय • ऑटो-सिंक चालू",
+  "meeshoSubtitle": "1 उत्पाद में फोटो अपडेट चाहिए",
+  "needsReview": "1 समीक्षा",
+
+  "voiceOnboardingTitle": "आवाज़ से प्रोफाइल सेटअप",
+  "voiceOnboardingSubtitle": "कारीगर प्रोफाइल सेटअप",
+  "voiceProfileTitle": "बोलकर प्रोफाइल भरें",
+  "voiceProfileTitleListening": "सुन रहा हूँ... बोलिए",
+  "voiceProfileTitleRecorded": "आवाज़ रिकॉर्ड हुई! विवरण भर गया",
+  "voiceProfileHint": "माइक दबाएं और बोलें: \"मेरा नाम रामकिशोर है, जयपुर से हूँ, मिट्टी के बर्तन बनाता हूँ\"",
+  "voiceProfileHintListening": "विवरण बोल रहे हैं... (नाम, शिल्प, शहर)",
+  "voiceAutoFilledHeader": "आवाज़ द्वारा भरी गई प्रोफाइल",
+  "autoFilledCheck": "स्वतः भरा गया ✓",
+  "craftAndArtformLabel": "शिल्प व कला विधा",
+  "cityAndStateLabel": "शहर व राज्य",
+  "craftExperienceLabel": "शिल्प अनुभव",
+  "yesCorrectCta": "हाँ, यह सही है",
+  "tapToSpeak": "बोलने के लिए टैप करें",
+  "listeningPrompt": "आपकी आवाज़ सुन रहे हैं...",
+  "craftCategoryLabel": "शिल्प श्रेणी",
+  "locationLabel": "स्थान",
+  "experienceLabel": "अनुभव",
+  "saveAndContinue": "सहेजें और आगे बढ़ें",
+
+  "catalogTitle": "एआई कैटलॉग",
+  "catalogSubtitle": "उत्पाद व्यवस्थित और तैयार",
+  "searchProducts": "उत्पाद खोजें...",
+  "addProduct": "उत्पाद जोड़ें",
+
+  "demoArtisanName": "रामकिशोर प्रजापति",
+  "demoCraft": "टेराकोटा एवं मिट्टी के बर्तन",
+  "demoLocation": "जयपुर, राजस्थान",
+  "demoExperience": "12+ वर्ष मास्टर शिल्पी",
+  "demoSpeechTranscription": "मेरा नाम रामकिशोर प्रजापति है। मैं जयपुर से हूँ और मिट्टी के टेराकोटा बर्तन बनाता हूँ, 12 साल का अनुभव है।",
+
+  "catalogHeroTitle": "एआई द्वारा वर्गीकृत • 12 उत्पाद व्यवस्थित और तैयार",
+  "catalogHeroSubtitle": "मार्केटप्लेस लिस्टिंग को बेहतर बनाने के लिए आपके उत्पादों का विश्लेषण व वर्गीकरण किया गया है",
+  "viewDetails": "विवरण देखें",
+  "categoryAll": "सभी",
+  "categoryPottery": "मिट्टी शिल्प",
+  "categoryTextile": "वस्त्र",
+  "categoryWoodcraft": "काष्ठकला",
+  "categoryBestSeller": "बेस्ट सेलर",
+  "selectedCount": "{count} चुने गए",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publishAll": "सभी प्रकाशित करें",
+  "updatePrice": "कीमत बदलें",
+  "publishingSelectedProducts": "चयनित उत्पादों को Amazon, Flipkart व Meesho पर प्रकाशित कर रहे हैं...",
+  "bulkPriceEditorOpened": "थोक मूल्य संपादक खोला गया।",
+  "badgeListed": "लिस्टेड • {count}",
+  "@badgeListed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "badgeDraft": "ड्राफ्ट • {count}",
+  "@badgeDraft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inStockWithPcs": "स्टॉक में • {count} पीस",
+  "@inStockWithPcs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lowStockWithPcs": "कम स्टॉक • {count} पीस",
+  "@lowStockWithPcs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outOfStockWithPcs": "स्टॉक समाप्त • 0 पीस",
+  "updatedJustNow": "अभी अपडेट हुआ",
+  "bulkEdit": "बल्क एडिट",
+  "syncToMarketplaces": "मार्केटप्लेस पर सिंक करें",
+
+  "addProductSubtitle": "आवाज़ द्वारा बिना टाइप किए उत्पाद जोड़ें",
+  "tapAndSpeak": "टैप करें और बोलें",
+  "listeningVoice": "आवाज़ सुन रहे हैं...",
+  "addNewDiyaHint": "\"नया दीया जोड़ें...\"",
+  "saveDraft": "ड्राफ्ट सहेजें",
+  "draftSavedSuccess": "ड्राफ्ट सफलतापूर्वक सहेजा गया!",
+  "zeroTypingListing": "बिना टाइप किए लिस्टिंग",
+  "hundredPercentEasy": "100% आसान",
+  "newProduct": "नया उत्पाद",
+  "takePhotoOrSpeak": "फोटो खींचें या बोलकर बताएं ",
+  "noTypingRequired": "• टाइप करने की ज़रूरत नहीं",
+  "takePhoto": "फोटो खींचें",
+  "takePhotoDesc": "अपने हस्तनिर्मित उत्पाद की फोटो खींचें",
+  "photoLightHint1": "अच्छी रोशनी में साफ फोटो से मिलती है ",
+  "photoLightHint2": "3 गुना बेहतर बिक्री",
+  "photoCapturedFeedback": "फोटो खींच ली गई! अच्छी रोशनी पाई गई।",
+  "gallery": "गैलरी",
+  "chooseFromGallery": "गैलरी से चुनें",
+  "speakDetails": "बोलकर बताएं",
+  "describeYourCraft": "अपने शिल्प का विवरण दें",
+  "recentlyAddedCrafts": "हाल ही में जोड़े गए शिल्प",
+  "listingsCount": "{count} लिस्टिंग",
+  "@listingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productKhadiStoleTitle": "खादी कॉटन स्टोल",
+  "productKulhadCupsTitle": "कुल्हड़ कप (6 का सेट)",
+
+  "aiVoiceAssisting": "एआई वॉयस सहायता • सक्रिय",
+  "activeLangBadge": "हिंदी",
+  "listeningPleaseSpeak": "सुन रहा हूँ... कृपया बोलिए",
+  "demoVoiceTranscript": "“यह 6-इंच का हस्तनिर्मित मिट्टी का दीया है, कीमत ₹850 है।”",
+  "demoVoiceNote": "प्राकृतिक टेराकोटा फिनिश, त्योहारी हस्तशिल्प संग्रह",
+  "tagItem": "उत्पाद: {value}",
+  "@tagItem": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tagSize": "साइज़: {value}",
+  "@tagSize": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tagPrice": "कीमत: {value}",
+  "@tagPrice": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemClayDiya": "मिट्टी का दीया",
+  "sizeSixInch": "6 इंच",
+  "step1Label": "1. सुन रहे हैं... (आवाज़ रिकॉर्ड हुई)",
+  "step1Status": "पूर्ण ✓",
+  "step2Label": "2. उत्पाद को समझना (एआई विश्लेषण कर रहा है...)",
+  "step2Status": "प्रगति पर ⏳",
+  "step3Label": "3. लिस्टिंग बनाना (कैटलॉग में जोड़ा जा रहा है)...",
+  "step3Status": "लंबित",
+
+  "pricingTitle": "मूल्य निर्धारण",
+  "pricingSubtitle": "स्मार्ट एआई मूल्य निर्धारण",
+  "pricingSmartPricingTitle": "स्मार्ट मूल्य निर्धारण",
+  "pricingSmartPricingSubtitle": "एआई अनुशंसित सर्वोत्तम विक्रय मूल्य",
+  "pricingProductLabel": "उत्पाद",
+  "pricingProductTitle": "हस्तनिर्मित टेराकोटा नक्काशीदार बर्तन सेट (4 पीस)",
+  "pricingProductCategory": "टेराकोटा नक्काशीदार बर्तन सेट (4 पीस)",
+  "pricingHighFestivalDemand": "त्योहारों में भारी मांग",
+  "pricingPerPiece": "प्रति पीस",
+  "pricingFairPriceCertified": "100% प्रमाणित कारीगर उचित मूल्य",
+  "pricingMarketPriceRange": "बाज़ार मूल्य दायरा ({min} – {max})",
+  "@pricingMarketPriceRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingBestMarginWinRate": "सर्वोत्तम मार्जिन और बिक्री दर",
+  "pricingLowCompetitor": "कम / प्रतिस्पर्धी",
+  "pricingRecommendedFairPrice": "अनुशंसित उचित मूल्य",
+  "pricingHighPremium": "अधिक / प्रीमियम",
+  "pricingCostBreakdownTitle": "लागत विवरण (पैसे कहाँ खर्च होते हैं?)",
+  "pricingCraftsmanshipTitle": "कारीगरी व कच्चा माल",
+  "pricingCraftsmanshipSubtitle": "मिट्टी, चमक, भट्टी की आग",
+  "pricingPlatformFeeTitle": "प्लेटफ़ॉर्म व सुरक्षित पैकेजिंग शुल्क",
+  "pricingPlatformFeeSubtitle": "प्लेटफ़ॉर्म व पैकिंग शुल्क",
+  "pricingDirectProfitTitle": "सीधे आपकी जेब में मुनाफ़ा",
+  "pricingDirectProfitSubtitle": "कारीगर का सीधा लाभ",
+  "pricingNetMargin": "{percent}% शुद्ध मार्जिन",
+  "@pricingNetMargin": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pricingAiAdvisorTitle": "एआई व्यापार सलाहकार",
+  "pricingAiAdvisorMessage": "त्योहारों की मांग बढ़ रही है। ₹850 आपको प्रति पीस ₹280 का स्वस्थ लाभ देता है और मशीन से बने सामानों से 12% अधिक प्रतिस्पर्धी बनाए रखता है।",
+  "pricingDemandLabel": "मांग",
+  "pricingDemandHigh": "उच्च ↑",
+  "pricingDemandSubtitle": "त्योहारी बिक्री का चरम सीज़न",
+  "pricingGrowthLabel": "वृद्धि",
+  "pricingGrowthSubtitle": "पिछले महीने की तुलना में",
+  "pricingConfirmedButton": "{price} की पुष्टि हो गई!",
+  "@pricingConfirmedButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingAcceptButton": "अनुशंसित {price} स्वीकार करें",
+  "@pricingAcceptButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricingCustomVoiceButton": "कस्टम मूल्य / बोलकर दर्ज करें",
+  "pricingVoiceSheetTitle": "बोलिए",
+  "pricingVoiceSheetExample": "उदा: “मेरी कीमत 880 रुपये रखो”",
+  "pricingVoiceApplyButton": "कस्टम मूल्य ({price}) लागू करें",
+  "@pricingVoiceApplyButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
+}
+
+
+

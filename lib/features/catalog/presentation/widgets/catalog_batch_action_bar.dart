@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 /// Batch selection and action strip matching reference mockup.
 class CatalogBatchActionBar extends StatefulWidget {
@@ -14,6 +15,8 @@ class _CatalogBatchActionBarState extends State<CatalogBatchActionBar> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       physics: const BouncingScrollPhysics(),
@@ -45,7 +48,7 @@ class _CatalogBatchActionBarState extends State<CatalogBatchActionBar> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    _allSelected ? '7 Selected' : '0 Selected',
+                    l10n.selectedCount(_allSelected ? 7 : 0),
                     style: const TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
@@ -70,17 +73,17 @@ class _CatalogBatchActionBarState extends State<CatalogBatchActionBar> {
             ),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Publishing selected products to Amazon, Flipkart & Meesho...'),
-                  duration: Duration(seconds: 2),
+                SnackBar(
+                  content: Text(l10n.publishingSelectedProducts),
+                  duration: const Duration(seconds: 2),
                   backgroundColor: AppColors.deepRust,
                 ),
               );
             },
             icon: const Icon(Icons.cloud_upload_outlined, size: 16, color: AppColors.deepRust),
-            label: const Text(
-              'Publish All',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+            label: Text(
+              l10n.publishAll,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
             ),
           ),
           const SizedBox(width: 8),
@@ -97,17 +100,17 @@ class _CatalogBatchActionBarState extends State<CatalogBatchActionBar> {
             ),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Bulk Price Editor opened.'),
-                  duration: Duration(seconds: 2),
+                SnackBar(
+                  content: Text(l10n.bulkPriceEditorOpened),
+                  duration: const Duration(seconds: 2),
                   backgroundColor: AppColors.deepRust,
                 ),
               );
             },
             icon: const Text('₹', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.deepRust)),
-            label: const Text(
-              'Update Price',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+            label: Text(
+              l10n.updatePrice,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
             ),
           ),
         ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 /// Hero Illustration & Tagline for Aadhaar Verification Screen
 class AadhaarTrustHaloCard extends StatelessWidget {
@@ -7,6 +8,8 @@ class AadhaarTrustHaloCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -43,10 +46,10 @@ class AadhaarTrustHaloCard extends StatelessWidget {
         const SizedBox(height: 14),
 
         // Main Title
-        const Text(
-          'Apna Aadhar Verify Karein',
+        Text(
+          l10n.aadhaarTrustTitle,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w800,
             color: AppColors.deepRust,
@@ -57,7 +60,7 @@ class AadhaarTrustHaloCard extends StatelessWidget {
 
         // Subtitle
         Text(
-          'Secure & quick verification to become a Verified Artisan',
+          l10n.aadhaarTrustSubtitle,
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 12.5,

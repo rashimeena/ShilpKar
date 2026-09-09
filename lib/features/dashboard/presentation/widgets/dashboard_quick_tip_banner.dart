@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 class DashboardQuickTipBanner extends StatelessWidget {
   const DashboardQuickTipBanner({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -38,18 +41,18 @@ class DashboardQuickTipBanner extends StatelessWidget {
             child: const Icon(Icons.tips_and_updates, size: 22, color: AppColors.deepRust),
           ),
           const SizedBox(width: 12),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Artisan Tip',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
+                  l10n.artisanTipTitle,
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
                 ),
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
                 Text(
-                  'Say "Today\'s Ledger" anytime to check your daily orders without touching the screen.',
-                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  l10n.artisanTipDesc,
+                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                 ),
               ],
             ),

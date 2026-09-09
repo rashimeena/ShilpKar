@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 import '../widgets/catalog_overview_hero_card.dart';
 import '../widgets/catalog_category_filter_bar.dart';
@@ -21,6 +22,8 @@ class CatalogScreen extends ConsumerStatefulWidget {
 class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -31,8 +34,8 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       child: Scaffold(
         backgroundColor: AppColors.warmCream,
         appBar: ShilpkaarTopBar(
-          screenLabel: 'AI Catalog',
-          subtitle: '12 Products Organized & Ready',
+          screenLabel: l10n.catalogTitle,
+          subtitle: l10n.catalogSubtitle,
           trailingActions: [
             IconButton(
               icon: const Icon(Icons.search, color: AppColors.warmSand, size: 22),

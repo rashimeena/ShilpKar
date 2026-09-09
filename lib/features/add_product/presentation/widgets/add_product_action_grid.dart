@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/add_product_provider.dart';
 
 class AddProductActionGrid extends ConsumerWidget {
@@ -8,6 +9,8 @@ class AddProductActionGrid extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+
     return Row(
       children: [
         // Gallery Button
@@ -42,8 +45,8 @@ class AddProductActionGrid extends ConsumerWidget {
                     child: const Icon(Icons.photo_library, color: AppColors.deepBronze, size: 26),
                   ),
                   const SizedBox(height: 8),
-                  const Text('Gallery', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
-                  const Text('Choose from Gallery', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                  Text(l10n.gallery, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
+                  Text(l10n.chooseFromGallery, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                 ],
               ),
             ),
@@ -83,8 +86,8 @@ class AddProductActionGrid extends ConsumerWidget {
                     child: const Icon(Icons.mic, color: AppColors.deepRust, size: 26),
                   ),
                   const SizedBox(height: 8),
-                  const Text('Speak Details', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.deepRust)),
-                  const Text('Describe your craft', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                  Text(l10n.speakDetails, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.deepRust)),
+                  Text(l10n.describeYourCraft, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                 ],
               ),
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/smart_pricing_provider.dart';
 
 class PricingAiAdvisorCard extends ConsumerWidget {
@@ -9,7 +10,11 @@ class PricingAiAdvisorCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(smartPricingProvider);
-    final advisorText = state.advisorText;
+    final l10n = context.l10n;
+    final displayAdvisorText =
+        state.advisorText == SmartPricingState.defaultAdvisorText
+            ? l10n.pricingAiAdvisorMessage
+            : state.advisorText;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -33,19 +38,21 @@ class PricingAiAdvisorCard extends ConsumerWidget {
                 child: const Icon(Icons.smart_toy, size: 18, color: AppColors.surfaceWhite),
               ),
               const SizedBox(width: 8),
-              const Text(
-                'AI Business Advisor',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.deepRust,
+              Expanded(
+                child: Text(
+                  l10n.pricingAiAdvisorTitle,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.deepRust,
+                  ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 10),
           Text(
-            '“$advisorText”',
+            '“$displayAdvisorText”',
             style: const TextStyle(
               fontSize: 13,
               height: 1.4,

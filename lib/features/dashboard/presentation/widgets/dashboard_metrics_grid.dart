@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/dashboard_provider.dart';
 
 class DashboardMetricsGrid extends ConsumerWidget {
@@ -9,13 +10,14 @@ class DashboardMetricsGrid extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(dashboardProvider);
+    final l10n = context.l10n;
 
     return Row(
       children: [
         // Metric 1: Orders
         Expanded(
           child: _buildMetricTile(
-            title: 'ORDERS',
+            title: l10n.orders,
             icon: Icons.local_shipping_outlined,
             iconColor: AppColors.deepRust,
             value: '${state.totalOrders}',
@@ -25,12 +27,12 @@ class DashboardMetricsGrid extends ConsumerWidget {
                 color: AppColors.warmSand,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.arrow_upward, size: 10, color: AppColors.deepBronze),
-                  SizedBox(width: 2),
-                  Text('+3 today', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
+                  const Icon(Icons.arrow_upward, size: 10, color: AppColors.deepBronze),
+                  const SizedBox(width: 2),
+                  Text(l10n.ordersToday, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
                 ],
               ),
             ),
@@ -41,13 +43,13 @@ class DashboardMetricsGrid extends ConsumerWidget {
         // Metric 2: Earnings
         Expanded(
           child: _buildMetricTile(
-            title: 'EARNINGS',
+            title: l10n.earnings,
             icon: Icons.payments_outlined,
             iconColor: AppColors.deepBronze,
             value: state.monthlyEarnings,
-            tagWidget: const Text(
-              '+₹1.2k this week',
-              style: TextStyle(fontSize: 10, color: AppColors.textSecondary),
+            tagWidget: Text(
+              l10n.earningsThisWeek,
+              style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
             ),
           ),
         ),
@@ -56,7 +58,7 @@ class DashboardMetricsGrid extends ConsumerWidget {
         // Metric 3: Stores
         Expanded(
           child: _buildMetricTile(
-            title: 'STORES',
+            title: l10n.stores,
             icon: Icons.storefront_outlined,
             iconColor: AppColors.deepRust,
             valueWidget: Row(
@@ -65,15 +67,15 @@ class DashboardMetricsGrid extends ConsumerWidget {
               children: [
                 Text('${state.activeStoresCount}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
                 const SizedBox(width: 4),
-                const Text('Active', style: TextStyle(fontSize: 10, color: AppColors.textSecondary)),
+                Text(l10n.active, style: const TextStyle(fontSize: 10, color: AppColors.textSecondary)),
               ],
             ),
-            tagWidget: const Row(
+            tagWidget: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.circle, size: 6, color: AppColors.warmTerracotta),
-                SizedBox(width: 4),
-                Text('Auto-syncing', style: TextStyle(fontSize: 10, color: AppColors.textSecondary)),
+                const Icon(Icons.circle, size: 6, color: AppColors.warmTerracotta),
+                const SizedBox(width: 4),
+                Text(l10n.autoSyncing, style: const TextStyle(fontSize: 10, color: AppColors.textSecondary)),
               ],
             ),
           ),

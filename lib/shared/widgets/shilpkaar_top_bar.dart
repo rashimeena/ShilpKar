@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'language_switch_button.dart';
 
 /// A rich, uniform AppBar used across all ShilpKaar screens.
 ///
@@ -18,12 +19,16 @@ class ShilpkaarTopBar extends StatelessWidget implements PreferredSizeWidget {
   /// Optional trailing action widgets placed before the avatar.
   final List<Widget>? trailingActions;
 
+  /// Whether to display the compact language switcher toggle pill
+  final bool showLanguageSwitch;
+
   const ShilpkaarTopBar({
     super.key,
     this.screenLabel = '',
     required this.subtitle,
     this.leading,
     this.trailingActions,
+    this.showLanguageSwitch = true,
   });
 
   @override
@@ -108,6 +113,10 @@ class ShilpkaarTopBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
 
                   ...?trailingActions,
+                  if (showLanguageSwitch) ...[
+                    const LanguageSwitchButton(isDarkBackground: true),
+                    const SizedBox(width: 4),
+                  ],
                   _NotificationBell(),
                   const SizedBox(width: 6),
                   _UserAvatar(),

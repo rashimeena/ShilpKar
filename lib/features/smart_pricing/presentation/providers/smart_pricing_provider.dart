@@ -1,6 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SmartPricingState {
+  static const String defaultAdvisorText =
+      'Festival demand is rising. ₹850 gives you a healthy ₹280 margin per item while staying 12% more competitive than machine-made alternatives.';
+  static const String defaultDemandLevel = 'High ↑';
+
   final double suggestedPrice;
   final double? customPrice;
   final double materialCost;
@@ -22,9 +26,8 @@ class SmartPricingState {
     this.maxMarketPrice = 920.0,
     this.isPriceAccepted = false,
     this.isVoiceOverlayOpen = false,
-    this.advisorText =
-        'Festival demand is rising. ₹850 gives you a healthy ₹280 margin per item while staying 12% more competitive than machine-made alternatives.',
-    this.demandLevel = 'High ↑',
+    this.advisorText = defaultAdvisorText,
+    this.demandLevel = defaultDemandLevel,
     this.growthPercentage = '+31%',
   });
 

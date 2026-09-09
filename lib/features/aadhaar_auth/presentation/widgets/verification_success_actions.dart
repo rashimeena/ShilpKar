@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 class VerificationSuccessActions extends StatefulWidget {
   const VerificationSuccessActions({super.key});
@@ -14,6 +15,8 @@ class _VerificationSuccessActionsState extends State<VerificationSuccessActions>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Column(
       children: [
         // Primary Action CTA: Continue to Voice Onboarding
@@ -33,20 +36,20 @@ class _VerificationSuccessActionsState extends State<VerificationSuccessActions>
             onPressed: () {
               context.push('/voice-onboarding');
             },
-            child: const Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Artisan Voice Setup Karein',
-                  style: TextStyle(
+                  l10n.artisanVoiceSetupCta,
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color: AppColors.surfaceWhite,
                     letterSpacing: 0.3,
                   ),
                 ),
-                SizedBox(width: 8),
-                Icon(Icons.arrow_forward_rounded, size: 22),
+                const SizedBox(width: 8),
+                const Icon(Icons.arrow_forward_rounded, size: 22),
               ],
             ),
           ),
@@ -70,9 +73,9 @@ class _VerificationSuccessActionsState extends State<VerificationSuccessActions>
               context.push('/dashboard');
             },
             icon: const Icon(Icons.visibility_outlined, size: 20, color: AppColors.deepRust),
-            label: const Text(
-              'View Verified Profile',
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+            label: Text(
+              l10n.viewVerifiedProfile,
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
             ),
           ),
         ),
@@ -85,9 +88,9 @@ class _VerificationSuccessActionsState extends State<VerificationSuccessActions>
               _isShared = true;
             });
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Verified Badge Link Copied to Share on WhatsApp!'),
-                duration: Duration(seconds: 2),
+              SnackBar(
+                content: Text(l10n.badgeLinkCopiedMessage),
+                duration: const Duration(seconds: 2),
                 backgroundColor: AppColors.deepRust,
               ),
             );
@@ -105,7 +108,7 @@ class _VerificationSuccessActionsState extends State<VerificationSuccessActions>
             color: AppColors.deepRust,
           ),
           label: Text(
-            _isShared ? 'Badge Link Copied!' : 'Share on WhatsApp',
+            _isShared ? l10n.badgeLinkCopiedShort : l10n.shareOnWhatsApp,
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.bold,

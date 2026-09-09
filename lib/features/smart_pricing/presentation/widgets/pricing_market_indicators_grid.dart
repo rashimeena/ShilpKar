@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/smart_pricing_provider.dart';
 
 class PricingMarketIndicatorsGrid extends ConsumerWidget {
@@ -9,6 +10,11 @@ class PricingMarketIndicatorsGrid extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(smartPricingProvider);
+    final l10n = context.l10n;
+    final displayDemandLevel =
+        state.demandLevel == SmartPricingState.defaultDemandLevel
+            ? l10n.pricingDemandHigh
+            : state.demandLevel;
 
     return Row(
       children: [
@@ -30,24 +36,26 @@ class PricingMarketIndicatorsGrid extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.trending_up, size: 18, color: AppColors.deepRust),
-                    SizedBox(width: 4),
-                    Text(
-                      'DEMAND',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.5,
-                        color: AppColors.deepRust,
+                    const Icon(Icons.trending_up, size: 18, color: AppColors.deepRust),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        l10n.pricingDemandLabel,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.5,
+                          color: AppColors.deepRust,
+                        ),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  state.demandLevel,
+                  displayDemandLevel,
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -55,9 +63,9 @@ class PricingMarketIndicatorsGrid extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                const Text(
-                  'Peak festive sales season',
-                  style: TextStyle(
+                Text(
+                  l10n.pricingDemandSubtitle,
+                  style: const TextStyle(
                     fontSize: 11,
                     color: AppColors.textMuted,
                   ),
@@ -87,17 +95,19 @@ class PricingMarketIndicatorsGrid extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.insights, size: 18, color: AppColors.deepBronze),
-                    SizedBox(width: 4),
-                    Text(
-                      'GROWTH',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.5,
-                        color: AppColors.deepBronze,
+                    const Icon(Icons.insights, size: 18, color: AppColors.deepBronze),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        l10n.pricingGrowthLabel,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.5,
+                          color: AppColors.deepBronze,
+                        ),
                       ),
                     ),
                   ],
@@ -112,9 +122,9 @@ class PricingMarketIndicatorsGrid extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                const Text(
-                  'Vs. previous month',
-                  style: TextStyle(
+                Text(
+                  l10n.pricingGrowthSubtitle,
+                  style: const TextStyle(
                     fontSize: 11,
                     color: AppColors.textMuted,
                   ),

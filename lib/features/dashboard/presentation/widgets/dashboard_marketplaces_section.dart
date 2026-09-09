@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 class DashboardMarketplacesSection extends StatelessWidget {
   const DashboardMarketplacesSection({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Column(
       children: [
-        const Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Marketplace Connections',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
+              l10n.marketplaceConnections,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
             ),
-            Icon(Icons.sync, size: 20, color: AppColors.textSecondary),
+            const Icon(Icons.sync, size: 20, color: AppColors.textSecondary),
           ],
         ),
         const SizedBox(height: 10),
@@ -25,8 +28,8 @@ class DashboardMarketplacesSection extends StatelessWidget {
           initialLetter: 'A',
           initialColor: AppColors.deepRust,
           name: 'Amazon Karigar',
-          subtitle: '8 products active • Auto-sync on',
-          statusText: 'Synced',
+          subtitle: l10n.amazonSubtitle,
+          statusText: l10n.synced,
           statusBgColor: AppColors.warmSand,
           statusTextColor: AppColors.deepBronze,
           statusIcon: Icons.check,
@@ -38,8 +41,8 @@ class DashboardMarketplacesSection extends StatelessWidget {
           initialLetter: 'F',
           initialColor: AppColors.deepBronze,
           name: 'Flipkart Samarth',
-          subtitle: '5 products active • Auto-sync on',
-          statusText: 'Synced',
+          subtitle: l10n.flipkartSubtitle,
+          statusText: l10n.synced,
           statusBgColor: AppColors.warmSand,
           statusTextColor: AppColors.deepBronze,
           statusIcon: Icons.check,
@@ -51,8 +54,8 @@ class DashboardMarketplacesSection extends StatelessWidget {
           initialLetter: 'M',
           initialColor: AppColors.warmTerracotta,
           name: 'Meesho',
-          subtitle: '1 item needs photo update',
-          statusText: '1 Review',
+          subtitle: l10n.meeshoSubtitle,
+          statusText: l10n.needsReview,
           statusBgColor: AppColors.error.withValues(alpha: 0.15),
           statusTextColor: AppColors.error,
           statusIcon: Icons.pending_outlined,

@@ -47,24 +47,29 @@ class VoiceOnboardingState {
 class VoiceOnboardingNotifier extends StateNotifier<VoiceOnboardingState> {
   VoiceOnboardingNotifier() : super(VoiceOnboardingState());
 
-  void toggleListening() {
+  void toggleListening({String? languageCode}) {
+    final isHi = (languageCode ?? '') != 'en';
     if (state.isListening) {
       // Stop listening and populate fields
       state = state.copyWith(
         isListening: false,
         hasSpoken: true,
-        transcription: "Mera naam Ramkishore Prajapati hai. Main Jaipur se hu aur mitti ke terracotta bartan banata hu, 12 saal ka anubhav hai.",
-        artisanName: "Ramkishore Prajapati",
-        craftCategory: "Terracotta & Clay Pottery",
-        location: "Jaipur, Rajasthan",
-        experience: "12+ Years Master Artisan",
-        preferredLanguage: "Hindi / हिंदी",
+        transcription: isHi
+            ? "मेरा नाम रामकिशोर प्रजापति है। मैं जयपुर से हूँ और मिट्टी के टेराकोटा बर्तन बनाता हूँ, 12 साल का अनुभव है।"
+            : "My name is Ramkishore Prajapati. I am from Jaipur and make terracotta clay pottery, 12 years of experience.",
+        artisanName: isHi ? "रामकिशोर प्रजापति" : "Ramkishore Prajapati",
+        craftCategory: isHi ? "टेराकोटा एवं मिट्टी के बर्तन" : "Terracotta & Clay Pottery",
+        location: isHi ? "जयपुर, राजस्थान" : "Jaipur, Rajasthan",
+        experience: isHi ? "12+ वर्ष मास्टर शिल्पी" : "12+ Years Master Artisan",
+        preferredLanguage: isHi ? "Hindi / हिंदी" : "English",
       );
     } else {
       // Start listening
       state = state.copyWith(
         isListening: true,
-        transcription: "Listening... Boliyen (Name, Craft, City)...",
+        transcription: isHi
+            ? "सुन रहा हूँ... बोलिए (नाम, शिल्प, शहर)..."
+            : "Listening... Speak (Name, Craft, City)...",
       );
     }
   }

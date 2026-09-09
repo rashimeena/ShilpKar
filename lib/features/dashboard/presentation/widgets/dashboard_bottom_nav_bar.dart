@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/dashboard_provider.dart';
 
 class DashboardBottomNavBar extends ConsumerWidget {
@@ -22,6 +23,7 @@ class DashboardBottomNavBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(dashboardProvider);
     final activeIndex = _calculateActiveIndex(context, state.activeBottomTab);
+    final l10n = context.l10n;
 
     return Container(
       height: 80,
@@ -47,7 +49,7 @@ class DashboardBottomNavBar extends ConsumerWidget {
                 ref: ref,
                 index: 0,
                 icon: Icons.home,
-                label: 'Home',
+                label: l10n.navHome,
                 isActive: activeIndex == 0,
                 route: '/dashboard',
               ),
@@ -56,7 +58,7 @@ class DashboardBottomNavBar extends ConsumerWidget {
                 ref: ref,
                 index: 1,
                 icon: Icons.inventory_2_outlined,
-                label: 'Products',
+                label: l10n.navProducts,
                 isActive: activeIndex == 1,
                 route: '/catalog',
               ),
@@ -66,7 +68,7 @@ class DashboardBottomNavBar extends ConsumerWidget {
                 ref: ref,
                 index: 3,
                 icon: Icons.insights,
-                label: 'Insights',
+                label: l10n.navInsights,
                 isActive: activeIndex == 3,
                 route: '/smart-pricing',
               ),
@@ -75,7 +77,7 @@ class DashboardBottomNavBar extends ConsumerWidget {
                 ref: ref,
                 index: 4,
                 icon: Icons.person_outline,
-                label: 'Profile',
+                label: l10n.navProfile,
                 isActive: activeIndex == 4,
                 route: '/verification-success',
               ),
@@ -115,9 +117,9 @@ class DashboardBottomNavBar extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  const Text(
-                    'Add',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.deepRust),
+                  Text(
+                    l10n.navAdd,
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.deepRust),
                   ),
                 ],
               ),

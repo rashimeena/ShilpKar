@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 /// Horizontal category selector pills matching reference mockup.
 class CatalogCategoryFilterBar extends StatefulWidget {
@@ -12,25 +13,27 @@ class CatalogCategoryFilterBar extends StatefulWidget {
 class _CatalogCategoryFilterBarState extends State<CatalogCategoryFilterBar> {
   int _selectedIndex = 0;
 
-  final List<Map<String, String>> _categories = [
-    {'label': 'All', 'count': '12'},
-    {'label': 'Pottery', 'count': '5'},
-    {'label': 'Textile', 'count': '4'},
-    {'label': 'Woodcraft', 'count': '3'},
-    {'label': 'Best Seller', 'count': '⭐'},
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    final categories = [
+      {'label': l10n.categoryAll, 'count': '12'},
+      {'label': l10n.categoryPottery, 'count': '5'},
+      {'label': l10n.categoryTextile, 'count': '4'},
+      {'label': l10n.categoryWoodcraft, 'count': '3'},
+      {'label': l10n.categoryBestSeller, 'count': '⭐'},
+    ];
+
     return SizedBox(
       height: 40,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        itemCount: _categories.length,
+        itemCount: categories.length,
         separatorBuilder: (context, index) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final isSelected = index == _selectedIndex;
-          final cat = _categories[index];
+          final cat = categories[index];
 
           return GestureDetector(
             onTap: () {

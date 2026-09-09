@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 import '../widgets/welcome_footer_note.dart';
 import '../widgets/welcome_hero_section.dart';
@@ -72,20 +73,20 @@ class WelcomeScreen extends StatelessWidget {
                             onPressed: () {
                               context.push('/aadhaar-auth');
                             },
-                            child: const Row(
+                            child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  'Shuru Karein',
-                                  style: TextStyle(
+                                  context.l10n.welcomeStartButton,
+                                  style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.surfaceWhite,
                                     letterSpacing: 0.5,
                                   ),
                                 ),
-                                SizedBox(width: 8),
-                                Icon(Icons.arrow_forward_rounded, size: 22),
+                                const SizedBox(width: 8),
+                                const Icon(Icons.arrow_forward_rounded, size: 22),
                               ],
                             ),
                           ),

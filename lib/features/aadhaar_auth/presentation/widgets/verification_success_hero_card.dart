@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 /// Celebratory Hero Card for Verification Success Screen
 class VerificationSuccessHeroCard extends StatelessWidget {
@@ -7,6 +8,8 @@ class VerificationSuccessHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Column(
       children: [
         // Top Celebration Pill Badge
@@ -24,14 +27,14 @@ class VerificationSuccessHeroCard extends StatelessWidget {
                 ),
               ],
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.stars, size: 16, color: AppColors.warmSand),
-                SizedBox(width: 6),
+                const Icon(Icons.stars, size: 16, color: AppColors.warmSand),
+                const SizedBox(width: 6),
                 Text(
-                  'Verification Complete',
-                  style: TextStyle(
+                  l10n.verificationCompleteBadge,
+                  style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: AppColors.warmCream,
@@ -112,9 +115,9 @@ class VerificationSuccessHeroCard extends StatelessWidget {
               const SizedBox(height: 14),
 
               // Title
-              const Text(
-                'Aadhaar Verified!',
-                style: TextStyle(
+              Text(
+                l10n.aadhaarVerifiedTitle,
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                   color: AppColors.deepRust,
@@ -125,7 +128,7 @@ class VerificationSuccessHeroCard extends StatelessWidget {
 
               // Subtitle
               Text(
-                'Aapka Aadhaar successfully verify ho gaya hai.',
+                l10n.aadhaarVerifiedSubtitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
@@ -148,28 +151,28 @@ class VerificationSuccessHeroCard extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    const Row(
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Artisan Name',
-                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                          l10n.artisanNameLabel,
+                          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                         ),
-                        Text(
+                        const Text(
                           'Ramkishore Prajapati',
                           style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepRust),
                         ),
                       ],
                     ),
                     const Divider(height: 16, color: AppColors.surfaceSubtle),
-                    const Row(
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Artisan ID',
-                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                          l10n.artisanIdLabel,
+                          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                         ),
-                        Text(
+                        const Text(
                           '#SK-84920',
                           style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
                         ),
@@ -179,9 +182,9 @@ class VerificationSuccessHeroCard extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
-                          'Verification Status',
-                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        Text(
+                          l10n.verificationStatusLabel,
+                          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -189,13 +192,13 @@ class VerificationSuccessHeroCard extends StatelessWidget {
                             color: AppColors.forestGreen.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Row(
+                          child: Row(
                             children: [
-                              Icon(Icons.verified, size: 13, color: AppColors.forestGreen),
-                              SizedBox(width: 4),
+                              const Icon(Icons.verified, size: 13, color: AppColors.forestGreen),
+                              const SizedBox(width: 4),
                               Text(
-                                'Verified ✓',
-                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
+                                l10n.verifiedStatus,
+                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
                               ),
                             ],
                           ),

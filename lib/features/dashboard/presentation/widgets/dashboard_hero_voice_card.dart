@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 import '../providers/dashboard_provider.dart';
 
 /// Hero voice card: "Bolke List Karo" — centered mic button with texture background.
@@ -84,7 +85,7 @@ class DashboardHeroVoiceCard extends ConsumerWidget {
 
                     // Bold title
                     Text(
-                      isRecording ? 'सुन रहा हूँ...' : 'Bolke List Karo',
+                      isRecording ? context.l10n.heroVoiceListeningTitle : context.l10n.heroVoiceTitle,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 20,
@@ -98,12 +99,12 @@ class DashboardHeroVoiceCard extends ConsumerWidget {
                     // Subtitle
                     Text(
                       isRecording
-                          ? 'Listening... please speak'
-                          : 'बोलके लिस्ट करो • Tap or say to list your product via voice',
+                          ? context.l10n.heroVoiceListening
+                          : context.l10n.heroVoiceSubtitle,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
-                        color: AppColors.warmCream.withValues(alpha: 0.9),
+                        color: AppColors.warmCream,
                         fontWeight: FontWeight.w400,
                         height: 1.3,
                       ),

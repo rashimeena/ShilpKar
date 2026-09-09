@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 class PricingMarketGaugeCard extends StatelessWidget {
   const PricingMarketGaugeCard({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -22,9 +25,9 @@ class PricingMarketGaugeCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Market Price Range (₹750 – ₹920)',
-            style: TextStyle(
+          Text(
+            l10n.pricingMarketPriceRange('₹750', '₹920'),
+            style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: AppColors.deepBronze,
@@ -101,14 +104,14 @@ class PricingMarketGaugeCard extends StatelessWidget {
                             ),
                           ],
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.stars, size: 12, color: AppColors.warmSand),
-                            SizedBox(width: 4),
+                            const Icon(Icons.stars, size: 12, color: AppColors.warmSand),
+                            const SizedBox(width: 4),
                             Text(
-                              'Best Margin & Win Rate',
-                              style: TextStyle(
+                              l10n.pricingBestMarginWinRate,
+                              style: const TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.surfaceWhite,
@@ -173,44 +176,52 @@ class PricingMarketGaugeCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '₹750',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary),
-                  ),
-                  Text(
-                    'Low / Competitor',
-                    style: TextStyle(fontSize: 10, color: AppColors.textMuted),
-                  ),
-                ],
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      '₹750',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary),
+                    ),
+                    Text(
+                      l10n.pricingLowCompetitor,
+                      style: const TextStyle(fontSize: 10, color: AppColors.textMuted),
+                    ),
+                  ],
+                ),
               ),
-              Column(
-                children: [
-                  Text(
-                    '₹850',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.deepBronze),
-                  ),
-                  Text(
-                    'Recommended Fair Price',
-                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.deepRust),
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  children: [
+                    const Text(
+                      '₹850',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.deepBronze),
+                    ),
+                    Text(
+                      l10n.pricingRecommendedFairPrice,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.deepRust),
+                    ),
+                  ],
+                ),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    '₹920',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary),
-                  ),
-                  Text(
-                    'High / Premium',
-                    style: TextStyle(fontSize: 10, color: AppColors.textMuted),
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Text(
+                      '₹920',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary),
+                    ),
+                    Text(
+                      l10n.pricingHighPremium,
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(fontSize: 10, color: AppColors.textMuted),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

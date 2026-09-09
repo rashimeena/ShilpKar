@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 import '../widgets/aadhaar_header_bar.dart';
 import '../widgets/verification_success_actions.dart';
@@ -22,7 +23,9 @@ class VerificationSuccessScreen extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: AppColors.warmCream,
-        appBar: const AadhaarHeaderBar(),
+        appBar: AadhaarHeaderBar(
+          title: context.l10n.verificationCompleteBadge,
+        ),
         body: Container(
           color: AppColors.warmCream,
           width: double.infinity,

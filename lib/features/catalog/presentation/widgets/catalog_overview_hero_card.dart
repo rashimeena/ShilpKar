@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 /// Hero Banner for AI Catalog overview matching the reference mockup.
 class CatalogOverviewHeroCard extends StatelessWidget {
@@ -8,6 +9,8 @@ class CatalogOverviewHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -56,9 +59,9 @@ class CatalogOverviewHeroCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'AI Auto-Categorized • 12 products organized & ready',
-                  style: TextStyle(
+                Text(
+                  l10n.catalogHeroTitle,
+                  style: const TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w800,
                     color: AppColors.deepRust,
@@ -67,7 +70,7 @@ class CatalogOverviewHeroCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'We analyzed & grouped your products for better marketplace listing',
+                  l10n.catalogHeroSubtitle,
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w500,
@@ -95,9 +98,9 @@ class CatalogOverviewHeroCard extends StatelessWidget {
                     onPressed: () {
                       context.push('/product-details');
                     },
-                    child: const Text(
-                      'View Details',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.viewDetails,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                         color: AppColors.surfaceWhite,

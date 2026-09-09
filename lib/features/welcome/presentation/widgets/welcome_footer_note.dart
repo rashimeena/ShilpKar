@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
+import '../providers/welcome_provider.dart';
 
-/// Footer note for Welcome Screen — Login link and Language Selector pills matching reference.
-class WelcomeFooterNote extends StatelessWidget {
+/// Footer note for Welcome Screen — Login link and interactive Language Selector pills.
+class WelcomeFooterNote extends ConsumerWidget {
   const WelcomeFooterNote({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final welcomeState = ref.watch(welcomeProvider);
+    final isHindi = welcomeState.selectedLanguage == 'hi';
+    final l10n = context.l10n;
+
     return Column(
       children: [
         // "Already have account? Login" link
@@ -17,13 +24,13 @@ class WelcomeFooterNote extends StatelessWidget {
           },
           child: RichText(
             textAlign: TextAlign.center,
-            text: const TextSpan(
-              style: TextStyle(fontSize: 13, color: AppColors.deepBronze),
+            text: TextSpan(
+              style: const TextStyle(fontSize: 13, color: AppColors.deepBronze),
               children: [
-                TextSpan(text: 'Already have account? '),
+                TextSpan(text: l10n.welcomeAlreadyAccount),
                 TextSpan(
-                  text: 'Login',
-                  style: TextStyle(
+                  text: l10n.welcomeLogin,
+                  style: const TextStyle(
                     fontWeight: FontWeight.w800,
                     color: AppColors.deepRust,
                     decoration: TextDecoration.underline,
@@ -39,54 +46,91 @@ class WelcomeFooterNote extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Selected Hindi Pill
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              decoration: BoxDecoration(
-                color: AppColors.deepRust,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.deepRust.withValues(alpha: 0.25),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
+            // Hindi Pill
+            GestureDetector(
+              onTap: () {
+                ref.read(welcomeProvider.notifier).setLanguage('hi');
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                decoration: BoxDecoration(
+                  color: isHindi ? AppColors.deepRust : AppColors.warmSand.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: isHindi ? AppColors.deepRust : AppColors.warmSand,
+                    width: 1,
                   ),
-                ],
-              ),
-              child: const Row(
-                children: [
-                  Icon(Icons.check, size: 14, color: AppColors.surfaceWhite),
-                  SizedBox(width: 4),
-                  Text(
-                    'हिंदी • Hindi',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.surfaceWhite,
+                  boxShadow: isHindi
+                      ? [
+                          BoxShadow(
+                            color: AppColors.deepRust.withValues(alpha: 0.25),
+                            blurRadius: 4,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Row(
+                  children: [
+                    if (isHindi) ...[
+                      const Icon(Icons.check, size: 14, color: AppColors.surfaceWhite),
+                      const SizedBox(width: 4),
+                    ],
+                    Text(
+                      l10n.languageHindi,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: isHindi ? FontWeight.w700 : FontWeight.w600,
+                        color: isHindi ? AppColors.surfaceWhite : AppColors.deepBronze,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             const SizedBox(width: 10),
 
-            // English Pill (Unselected)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              decoration: BoxDecoration(
-                color: AppColors.warmSand.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: AppColors.warmSand,
-                  width: 1,
+            // English Pill
+            GestureDetector(
+              onTap: () {
+                ref.read(welcomeProvider.notifier).setLanguage('en');
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                decoration: BoxDecoration(
+                  color: !isHindi ? AppColors.deepRust : AppColors.warmSand.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: !isHindi ? AppColors.deepRust : AppColors.warmSand,
+                    width: 1,
+                  ),
+                  boxShadow: !isHindi
+                      ? [
+                          BoxShadow(
+                            color: AppColors.deepRust.withValues(alpha: 0.25),
+                            blurRadius: 4,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : null,
                 ),
-              ),
-              child: const Text(
-                'English',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.deepBronze,
+                child: Row(
+                  children: [
+                    if (!isHindi) ...[
+                      const Icon(Icons.check, size: 14, color: AppColors.surfaceWhite),
+                      const SizedBox(width: 4),
+                    ],
+                    Text(
+                      l10n.languageEnglish,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: !isHindi ? FontWeight.w700 : FontWeight.w600,
+                        color: !isHindi ? AppColors.surfaceWhite : AppColors.deepBronze,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

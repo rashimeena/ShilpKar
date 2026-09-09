@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/core/localization/locale_provider.dart';
 
 class CatalogProductGrid extends StatelessWidget {
   const CatalogProductGrid({super.key});
@@ -10,10 +11,11 @@ class CatalogProductGrid extends StatelessWidget {
       'titleEn': 'Mitti ka Diya Set - 6 pieces',
       'titleHi': 'मिट्टी का दिया सेट - 6 टुकड़े',
       'price': '₹850',
-      'stockText': 'In Stock • 25 pcs',
+      'stockPcs': 25,
+      'stockType': 'in',
       'stockColor': AppColors.forestGreen,
-      'updated': 'Updated just now',
-      'statusBadge': 'Listed • 3',
+      'hasUpdated': true,
+      'badgeCount': 3,
       'isDraft': false,
       'imageUrl':
           'https://lh3.googleusercontent.com/aida-public/AB6AXuDXotda76-WoUunZhOa8tXiJEtM6cndztH6hkbfbZOPEJzO3i_I0fnq0wEXriGvRnMuSWC-H07FbjNLrNHpwUIaEdQYd0N-ejbNtqRn3okYV8i-08tJM0bEyn0T-svYXS_RWHedU9EECqj2OO3Ike1gLxw06kL9jxOJ1iH72CPdD78OVjR1RtLKArOlkXaLo18--93FlRg_DyVWdSFPzRA9ZZ2GHa8eHpnoFr8oJkoGOywlSJ8f0uqy',
@@ -22,10 +24,11 @@ class CatalogProductGrid extends StatelessWidget {
       'titleEn': 'Handwoven Cotton Stole',
       'titleHi': 'हाथ बुना कॉटन स्टोल',
       'price': '₹1,200',
-      'stockText': 'Low Stock • 5 pcs',
+      'stockPcs': 5,
+      'stockType': 'low',
       'stockColor': Color(0xFFD97706),
-      'updated': '',
-      'statusBadge': 'Listed • 3',
+      'hasUpdated': false,
+      'badgeCount': 3,
       'isDraft': false,
       'imageUrl':
           'https://images.unsplash.com/photo-1606744888344-493238951221?q=80&w=600&auto=format&fit=crop',
@@ -34,10 +37,11 @@ class CatalogProductGrid extends StatelessWidget {
       'titleEn': 'Terracotta Pot Planter',
       'titleHi': 'मिट्टी का गमला प्लांटर',
       'price': '₹450',
-      'stockText': 'In Stock • 18 pcs',
+      'stockPcs': 18,
+      'stockType': 'in',
       'stockColor': AppColors.forestGreen,
-      'updated': 'Updated just now',
-      'statusBadge': 'Listed • 3',
+      'hasUpdated': true,
+      'badgeCount': 3,
       'isDraft': false,
       'imageUrl':
           'https://images.unsplash.com/photo-1485955900006-10f4d324d411?q=80&w=600&auto=format&fit=crop',
@@ -46,10 +50,11 @@ class CatalogProductGrid extends StatelessWidget {
       'titleEn': 'Warli Cotton Cushion Cover',
       'titleHi': 'वारली कॉटन कुशन कवर',
       'price': '₹600',
-      'stockText': 'Out of Stock • 0 pcs',
+      'stockPcs': 0,
+      'stockType': 'out',
       'stockColor': AppColors.error,
-      'updated': '',
-      'statusBadge': 'Draft • 1',
+      'hasUpdated': false,
+      'badgeCount': 1,
       'isDraft': true,
       'imageUrl':
           'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?q=80&w=600&auto=format&fit=crop',
@@ -58,6 +63,8 @@ class CatalogProductGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final isHi = Localizations.localeOf(context).languageCode == 'hi';
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
@@ -70,6 +77,23 @@ class CatalogProductGrid extends StatelessWidget {
       ),
       itemBuilder: (context, index) {
         final product = products[index];
+        final isDraft = product['isDraft'] as bool;
+        final statusBadge = isDraft
+            ? l10n.badgeDraft(product['badgeCount'] as int)
+            : l10n.badgeListed(product['badgeCount'] as int);
+
+        final String stockText;
+        if (product['stockType'] == 'in') {
+          stockText = l10n.inStockWithPcs(product['stockPcs'] as int);
+        } else if (product['stockType'] == 'low') {
+          stockText = l10n.lowStockWithPcs(product['stockPcs'] as int);
+        } else {
+          stockText = l10n.outOfStockWithPcs;
+        }
+
+        final primaryTitle = isHi ? product['titleHi'] as String : product['titleEn'] as String;
+        final secondaryTitle = isHi ? product['titleEn'] as String : product['titleHi'] as String;
+        final updatedText = (product['hasUpdated'] as bool) ? l10n.updatedJustNow : '';
 
         return GestureDetector(
           onTap: () {
@@ -137,7 +161,7 @@ class CatalogProductGrid extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: product['isDraft']
+                          color: isDraft
                               ? const Color(0xFFFEF3C7) // Yellow draft
                               : const Color(0xFF0284C7), // Blue listed badge
                           borderRadius: BorderRadius.circular(8),
@@ -146,17 +170,17 @@ class CatalogProductGrid extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              product['isDraft'] ? Icons.bolt : Icons.check_circle,
+                              isDraft ? Icons.bolt : Icons.check_circle,
                               size: 10,
-                              color: product['isDraft'] ? const Color(0xFFD97706) : AppColors.surfaceWhite,
+                              color: isDraft ? const Color(0xFFD97706) : AppColors.surfaceWhite,
                             ),
                             const SizedBox(width: 3),
                             Text(
-                              product['statusBadge'],
+                              statusBadge,
                               style: TextStyle(
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w800,
-                                color: product['isDraft'] ? const Color(0xFF92400E) : AppColors.surfaceWhite,
+                                color: isDraft ? const Color(0xFF92400E) : AppColors.surfaceWhite,
                               ),
                             ),
                           ],
@@ -178,7 +202,7 @@ class CatalogProductGrid extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              product['titleEn'],
+                              primaryTitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -189,7 +213,7 @@ class CatalogProductGrid extends StatelessWidget {
                             ),
                             const SizedBox(height: 1),
                             Text(
-                              product['titleHi'],
+                              secondaryTitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -225,7 +249,7 @@ class CatalogProductGrid extends StatelessWidget {
                                 const SizedBox(width: 4),
                                 Expanded(
                                   child: Text(
-                                    product['stockText'],
+                                    stockText,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
@@ -237,10 +261,10 @@ class CatalogProductGrid extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            if (product['updated'].toString().isNotEmpty) ...[
+                            if (updatedText.isNotEmpty) ...[
                               const SizedBox(height: 1),
                               Text(
-                                product['updated'],
+                                updatedText,
                                 style: TextStyle(
                                   fontSize: 9,
                                   fontWeight: FontWeight.w400,
