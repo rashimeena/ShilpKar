@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 
+/// Header bar for Aadhaar Verification screen matching reference design.
 class AadhaarHeaderBar extends StatelessWidget implements PreferredSizeWidget {
   const AadhaarHeaderBar({super.key});
 
@@ -10,42 +12,61 @@ class AadhaarHeaderBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.warmCream.withValues(alpha: 0.9),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF3D1208), // Dark maroon
+            Color(0xFF6B2615), // Deep rust
+          ],
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: SafeArea(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                ClipOval(
-                  child: Image.network(
-                    'https://lh3.googleusercontent.com/aida/AEtjO1Xc65txN__fHjLtwstsmScOYTIUTThOej49Mh1sfCYwUBeMNAei62ke99g57lww7eLkExPCHVqUCSotNqd238en6zQ5UoqLKlsgWW8IDa9N_PnlcZMdjWqBSGdxGurHyWAk5BdzmzzdxsxD65Mrr09uHPxVEWUIX0fZVf-lVQ0TMkjFfEcHDjTcQu6jqTxYoPvjZLXN-RU7j769AbsyXjS4nm6jDKSHbq81HECmVAvRn3Hpd0vaUkQ5jWk',
-                    width: 32,
-                    height: 32,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => const Icon(Icons.palette, size: 24, color: AppColors.deepRust),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                const Text(
-                  'Artisan Id Verification',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.deepBronze,
-                  ),
-                ),
-              ],
+            // Back Arrow Button
+            IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.warmCream, size: 20),
+              onPressed: () {
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go('/welcome');
+                }
+              },
             ),
-            Container(
-              width: 32,
-              height: 32,
-              decoration: const BoxDecoration(
-                color: AppColors.deepBronze,
-                shape: BoxShape.circle,
+
+            // Center Title
+            const Text(
+              'Aadhar Verification',
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
+                color: AppColors.warmCream,
+                letterSpacing: 0.3,
               ),
-              child: const Icon(Icons.person, size: 18, color: AppColors.surfaceWhite),
+            ),
+
+            // Right Security Shield Icon
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: AppColors.warmSand.withValues(alpha: 0.2),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: AppColors.warmSand.withValues(alpha: 0.5),
+                  width: 1,
+                ),
+              ),
+              child: const Icon(
+                Icons.shield_outlined,
+                size: 18,
+                color: AppColors.warmSand,
+              ),
             ),
           ],
         ),
@@ -53,3 +74,4 @@ class AadhaarHeaderBar extends StatelessWidget implements PreferredSizeWidget {
     );
   }
 }
+

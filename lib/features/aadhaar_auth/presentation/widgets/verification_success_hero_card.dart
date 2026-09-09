@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 
+/// Celebratory Hero Card for Verification Success Screen
 class VerificationSuccessHeroCard extends StatelessWidget {
   const VerificationSuccessHeroCard({super.key});
 
@@ -8,23 +9,36 @@ class VerificationSuccessHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // Top Celebration Badge
+        // Top Celebration Pill Badge
         Center(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
             decoration: BoxDecoration(
-              color: AppColors.deepBronze,
+              color: AppColors.deepRust,
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 4,
+                  color: AppColors.deepRust.withValues(alpha: 0.2),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
-            child: const Text(
-              '✨ Verification Complete',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.warmSand),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.stars, size: 16, color: AppColors.warmSand),
+                SizedBox(width: 6),
+                Text(
+                  'Verification Complete',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.warmCream,
+                    letterSpacing: 0.4,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -34,212 +48,168 @@ class VerificationSuccessHeroCard extends StatelessWidget {
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: AppColors.surfaceWhite,
+            color: AppColors.warmCream,
             borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: AppColors.warmSand.withValues(alpha: 0.6),
+              width: 1.2,
+            ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
+                color: AppColors.deepRust.withValues(alpha: 0.08),
                 blurRadius: 16,
                 offset: const Offset(0, 4),
               ),
             ],
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(20),
-            child: Column(
-              children: [
-                // Top Block Print Gradient Strip
-                Container(
-                  height: 6,
-                  width: double.infinity,
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [AppColors.deepRust, AppColors.warmTerracotta, AppColors.terracottaAmber],
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            children: [
+              // Circular Artisan Avatar Frame with Verified Check
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    width: 120,
+                    height: 120,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.warmSand.withValues(alpha: 0.3),
+                      border: Border.all(
+                        color: AppColors.warmSand,
+                        width: 2.5,
+                      ),
+                    ),
+                    child: ClipOval(
+                      child: Image.asset(
+                        'assets/images/aadhaar_artisan_illustration.jpg',
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Container(
+                          color: AppColors.warmSand,
+                          child: const Icon(Icons.person, size: 54, color: AppColors.deepRust),
+                        ),
+                      ),
                     ),
                   ),
+                  Positioned(
+                    bottom: 2,
+                    right: 2,
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: const BoxDecoration(
+                        color: AppColors.forestGreen,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(color: Colors.black26, blurRadius: 4),
+                        ],
+                      ),
+                      child: const Icon(Icons.check, size: 20, color: AppColors.surfaceWhite),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+
+              // Title
+              const Text(
+                'Aadhaar Verified!',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.deepRust,
+                  letterSpacing: 0.3,
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(20.0),
-                  child: Column(
-                    children: [
-                      // Golden Radiating Halo & Shield Badge
-                      Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Container(
-                            width: 140,
-                            height: 140,
-                            decoration: BoxDecoration(
-                              color: AppColors.warmSand.withValues(alpha: 0.25),
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          Container(
-                            width: 110,
-                            height: 110,
-                            decoration: BoxDecoration(
-                              color: AppColors.terracottaAmber.withValues(alpha: 0.2),
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          Container(
-                            width: 90,
-                            height: 90,
-                            decoration: const BoxDecoration(
-                              color: AppColors.surfaceWhite,
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(color: Colors.black12, blurRadius: 8),
-                              ],
-                            ),
-                            padding: const EdgeInsets.all(6),
-                            child: ClipOval(
-                              child: Image.network(
-                                'https://lh3.googleusercontent.com/aida/AEtjO1VR2agRTFUedf5D-GwgP_Kv7bWp7ltoqhT7erqabA2QR_2Z0t1GL6jvOmvwWMvorcRX6NO7xRrpOdSodvGKyz2g-KKMzRCV4U7cgOfBfDEUK4d1DMyRW6_T12ZpzDmRDyDPOX3DzHWUQ7cpup70ax_SbAIFIEfcaNgNUP6Ui2vN4KhS1XWml5cru6w0St2yHzTDAO1XOI6tOgJTG2KYtSU2wCViiGk8SL3wdp0_T2vt4xZBac235UrqGQ',
-                                fit: BoxFit.contain,
-                                errorBuilder: (context, error, stackTrace) => const Icon(
-                                  Icons.shield,
-                                  size: 54,
-                                  color: AppColors.deepRust,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 2,
-                            right: 2,
-                            child: Container(
-                              width: 30,
-                              height: 30,
-                              decoration: const BoxDecoration(
-                                color: AppColors.deepRust,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(Icons.verified, size: 18, color: AppColors.surfaceWhite),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
+              ),
+              const SizedBox(height: 4),
 
-                      // VERIFIED ARTISAN Status Pill
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.deepRust,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.check_circle, size: 14, color: AppColors.surfaceWhite),
-                            SizedBox(width: 6),
-                            Text(
-                              'VERIFIED ARTISAN',
-                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.surfaceWhite, letterSpacing: 0.8),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 12),
+              // Subtitle
+              Text(
+                'Aapka Aadhaar successfully verify ho gaya hai.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.deepBronze.withValues(alpha: 0.85),
+                ),
+              ),
+              const SizedBox(height: 16),
 
-                      // Artisan Profile Name & Category
-                      const Text(
-                        'Sita Devi',
-                        style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.deepRust),
-                      ),
-                      const SizedBox(height: 4),
-                      const Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.palette_outlined, size: 16, color: AppColors.deepRust),
-                          SizedBox(width: 4),
-                          Text('Clay & Traditional Pottery', style: TextStyle(fontSize: 13, color: AppColors.deepBronze)),
-                          SizedBox(width: 8),
-                          Text('•', style: TextStyle(color: AppColors.textMuted)),
-                          SizedBox(width: 8),
-                          Icon(Icons.location_on_outlined, size: 16, color: AppColors.deepRust),
-                          SizedBox(width: 4),
-                          Text('Jaipur, Rajasthan', style: TextStyle(fontSize: 13, color: AppColors.deepBronze)),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-
-                      // Artisan ID Card Registry Box
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceSubtle,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  width: 32,
-                                  height: 32,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.deepBronze.withValues(alpha: 0.1),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(Icons.verified_user, size: 18, color: AppColors.deepBronze),
-                                ),
-                                const SizedBox(width: 10),
-                                const Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text('Artisan ID #SK-84920', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
-                                    Text('Craft Registry • Verified 2024', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                              decoration: BoxDecoration(
-                                color: AppColors.warmSand,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: const Text('Active', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-
-                      // Congratulations Box
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: AppColors.warmCream,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: const Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '"Congratulations! Your artisan identity is now verified."',
-                              style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepRust),
-                            ),
-                            SizedBox(height: 4),
-                            Text(
-                              'Your craft mastery is now verified. You hold direct trust credentials for global buyers, handloom boards, and marketplaces.',
-                              style: TextStyle(fontSize: 12, color: AppColors.deepBronze),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+              // Details Box
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceWhite,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: AppColors.warmSand.withValues(alpha: 0.5),
+                    width: 1,
                   ),
                 ),
-              ],
-            ),
+                child: Column(
+                  children: [
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Artisan Name',
+                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        ),
+                        Text(
+                          'Ramkishore Prajapati',
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepRust),
+                        ),
+                      ],
+                    ),
+                    const Divider(height: 16, color: AppColors.surfaceSubtle),
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Artisan ID',
+                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        ),
+                        Text(
+                          '#SK-84920',
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepBronze),
+                        ),
+                      ],
+                    ),
+                    const Divider(height: 16, color: AppColors.surfaceSubtle),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Verification Status',
+                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: AppColors.forestGreen.withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: const Row(
+                            children: [
+                              Icon(Icons.verified, size: 13, color: AppColors.forestGreen),
+                              SizedBox(width: 4),
+                              Text(
+                                'Verified ✓',
+                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ],
     );
   }
 }
+

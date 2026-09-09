@@ -16,7 +16,7 @@ class DashboardHeroVoiceCard extends ConsumerWidget {
     return SizedBox(
       width: double.infinity,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(18),
         child: Stack(
           alignment: Alignment.center,
           children: [
@@ -47,20 +47,20 @@ class DashboardHeroVoiceCard extends ConsumerWidget {
             SizedBox(
               width: double.infinity,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Mic button — large centered
+                    // Mic button — centered
                     GestureDetector(
                       onTap: () {
                         ref.read(dashboardProvider.notifier).toggleVoiceRecording();
                       },
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
-                        width: 72,
-                        height: 72,
+                        width: 64,
+                        height: 64,
                         decoration: BoxDecoration(
                           color: isRecording ? AppColors.error : AppColors.warmTerracotta,
                           shape: BoxShape.circle,
@@ -68,32 +68,32 @@ class DashboardHeroVoiceCard extends ConsumerWidget {
                             BoxShadow(
                               color: (isRecording ? AppColors.error : AppColors.warmTerracotta)
                                   .withValues(alpha: 0.45),
-                              blurRadius: 20,
-                              spreadRadius: 4,
+                              blurRadius: 16,
+                              spreadRadius: 3,
                             ),
                           ],
                         ),
                         child: Icon(
                           isRecording ? Icons.stop : Icons.mic,
                           color: AppColors.surfaceWhite,
-                          size: 34,
+                          size: 30,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
 
                     // Bold title
                     Text(
                       isRecording ? 'सुन रहा हूँ...' : 'Bolke List Karo',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontSize: 22,
+                        fontSize: 20,
                         fontWeight: FontWeight.w800,
                         color: AppColors.warmSand,
                         letterSpacing: 0.3,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 4),
 
                     // Subtitle
                     Text(
@@ -102,16 +102,16 @@ class DashboardHeroVoiceCard extends ConsumerWidget {
                           : 'बोलके लिस्ट करो • Tap or say to list your product via voice',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 13,
-                        color: AppColors.warmCream.withValues(alpha: 0.85),
+                        fontSize: 12,
+                        color: AppColors.warmCream.withValues(alpha: 0.9),
                         fontWeight: FontWeight.w400,
-                        height: 1.4,
+                        height: 1.3,
                       ),
                     ),
-                    const SizedBox(height: 16),
-
-                    // Waveform indicator shown only while recording
-                    if (isRecording) _WaveformRow(),
+                    if (isRecording) ...[
+                      const SizedBox(height: 12),
+                      _WaveformRow(),
+                    ],
                   ],
                 ),
               ),

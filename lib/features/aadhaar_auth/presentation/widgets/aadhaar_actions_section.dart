@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 import '../providers/aadhaar_provider.dart';
 
+/// Mic audio dialogue, Verification Badges, and "Verify Karein" CTA Action.
 class AadhaarActionsSection extends ConsumerWidget {
   const AadhaarActionsSection({super.key});
 
@@ -13,15 +14,155 @@ class AadhaarActionsSection extends ConsumerWidget {
 
     return Column(
       children: [
-        // Primary CTA Button
+        // ── 1. Mic & Audio Guidance Dialogue Box ──
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF521C0E), // Deep dark rust
+                Color(0xFF3B1208), // Dark maroon
+              ],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.deepRust.withValues(alpha: 0.2),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Glowing mic icon circle
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: AppColors.warmTerracotta,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.warmTerracotta.withValues(alpha: 0.5),
+                      blurRadius: 10,
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.mic,
+                  color: AppColors.surfaceWhite,
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 12),
+
+              // Dialogue Text
+              Expanded(
+                child: Text(
+                  '"Aadhar verification se aap verified artisan ban jayenge. Isse aap Govt schemes ke liye eligible ho jayenge aur buyers ka trust badhega."',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontStyle: FontStyle.italic,
+                    color: AppColors.warmCream.withValues(alpha: 0.95),
+                    height: 1.35,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+
+        // ── 2. Badges Row ──
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Badge 1: Verified Artisan
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceWhite,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: AppColors.warmSand,
+                  width: 1,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.04),
+                    blurRadius: 4,
+                  ),
+                ],
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.verified, size: 16, color: AppColors.forestGreen),
+                  SizedBox(width: 6),
+                  Text(
+                    'Verified Artisan',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.deepRust,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+
+            // Badge 2: Govt Scheme Eligible
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceWhite,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: AppColors.warmSand,
+                  width: 1,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.04),
+                    blurRadius: 4,
+                  ),
+                ],
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.account_balance_rounded, size: 16, color: Color(0xFFD97706)),
+                  SizedBox(width: 6),
+                  Text(
+                    'Govt Scheme Eligible',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.deepRust,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+
+        // ── 3. Primary Action Button ("Verify Karein 🛡️") ──
         SizedBox(
           width: double.infinity,
-          height: 56,
+          height: 52,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: state.isVerified ? AppColors.forestGreen : AppColors.deepRust,
+              backgroundColor: AppColors.warmTerracotta,
               foregroundColor: AppColors.surfaceWhite,
               elevation: 4,
+              shadowColor: AppColors.warmTerracotta.withValues(alpha: 0.4),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -29,13 +170,9 @@ class AadhaarActionsSection extends ConsumerWidget {
             onPressed: state.isLoading
                 ? null
                 : () async {
-                    if (state.isVerified) {
+                    final success = await ref.read(aadhaarAuthProvider.notifier).verifyIdentity();
+                    if (success && context.mounted) {
                       context.push('/verification-success');
-                    } else {
-                      final success = await ref.read(aadhaarAuthProvider.notifier).verifyIdentity();
-                      if (success && context.mounted) {
-                        context.push('/verification-success');
-                      }
                     }
                   },
             child: state.isLoading
@@ -48,47 +185,53 @@ class AadhaarActionsSection extends ConsumerWidget {
                         child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.surfaceWhite),
                       ),
                       SizedBox(width: 10),
-                      Text('Verifying...', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                      Text(
+                        'Verifying Aadhar...',
+                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                      ),
                     ],
                   )
-                : Row(
+                : const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(state.isVerified ? Icons.check_circle : Icons.verified_user_outlined, size: 22),
-                      const SizedBox(width: 8),
                       Text(
-                        state.isVerified ? 'Verified! View Status →' : 'Verify Identity →',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        'Verify Karein',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.surfaceWhite,
+                          letterSpacing: 0.5,
+                        ),
                       ),
+                      SizedBox(width: 8),
+                      Icon(Icons.shield_outlined, size: 22, color: AppColors.surfaceWhite),
                     ],
                   ),
           ),
         ),
         const SizedBox(height: 10),
 
-        // Secondary Skip Action Button
-        TextButton(
-          onPressed: () {
-            context.push('/voice-onboarding');
-          },
-          child: const Text(
-            'Skip for now',
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.deepBronze),
-          ),
-        ),
-        const SizedBox(height: 8),
-
-        // Folk Artisan Quote
-        const Text(
-          '"Craft is our heritage, and authenticity is our pride."',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 13,
-            fontStyle: FontStyle.italic,
-            color: AppColors.textSecondary,
-          ),
+        // ── 4. Encryption Security Footnote ──
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.lock_rounded, size: 12, color: AppColors.deepBronze),
+            const SizedBox(width: 4),
+            Text(
+              'Your data is secure • 256-bit encrypted • UIDAI compliant',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+                color: AppColors.deepBronze.withValues(alpha: 0.8),
+              ),
+            ),
+            const SizedBox(width: 4),
+            const Icon(Icons.lock_rounded, size: 12, color: AppColors.deepBronze),
+          ],
         ),
       ],
     );
   }
 }
+

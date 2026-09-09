@@ -16,15 +16,16 @@ class _VerificationSuccessActionsState extends State<VerificationSuccessActions>
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // Primary Action CTA: Continue to Catalog
+        // Primary Action CTA: Continue to Voice Onboarding
         SizedBox(
           width: double.infinity,
-          height: 56,
+          height: 52,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.deepRust,
+              backgroundColor: AppColors.warmTerracotta,
               foregroundColor: AppColors.surfaceWhite,
               elevation: 4,
+              shadowColor: AppColors.warmTerracotta.withValues(alpha: 0.4),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -36,16 +37,21 @@ class _VerificationSuccessActionsState extends State<VerificationSuccessActions>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Continue to Catalog',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  'Artisan Voice Setup Karein',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.surfaceWhite,
+                    letterSpacing: 0.3,
+                  ),
                 ),
                 SizedBox(width: 8),
-                Icon(Icons.arrow_forward, size: 20),
+                Icon(Icons.arrow_forward_rounded, size: 22),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
 
         // Secondary Action CTA: View Verified Profile
         SizedBox(

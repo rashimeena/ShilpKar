@@ -27,12 +27,14 @@ class ShilpkaarTopBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(76);
+  Size get preferredSize => const Size.fromHeight(84);
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: preferredSize.height,
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.deepRust,
+      ),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -59,7 +61,7 @@ class ShilpkaarTopBar extends StatelessWidget implements PreferredSizeWidget {
           SafeArea(
             bottom: false,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -77,12 +79,12 @@ class ShilpkaarTopBar extends StatelessWidget implements PreferredSizeWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        const Row(
                           children: [
-                            const Text(
+                            Text(
                               'शिल्पKaar',
                               style: TextStyle(
-                                fontSize: 20,
+                                fontSize: 19,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.warmSand,
                                 letterSpacing: 0.3,
@@ -93,8 +95,10 @@ class ShilpkaarTopBar extends StatelessWidget implements PreferredSizeWidget {
                         const SizedBox(height: 1),
                         Text(
                           subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 10.5,
                             color: AppColors.warmCream,
                             fontWeight: FontWeight.w400,
                           ),
@@ -105,7 +109,7 @@ class ShilpkaarTopBar extends StatelessWidget implements PreferredSizeWidget {
 
                   ...?trailingActions,
                   _NotificationBell(),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 6),
                   _UserAvatar(),
                 ],
               ),
