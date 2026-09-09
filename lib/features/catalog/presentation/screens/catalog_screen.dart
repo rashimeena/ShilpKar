@@ -1,60 +1,83 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
-import 'package:shilpkar/core/utils/currency_formatter.dart';
-import 'package:shilpkar/shared/widgets/custom_card.dart';
-import 'package:shilpkar/shared/widgets/warli_header.dart';
-import '../providers/catalog_provider.dart';
+import '../widgets/catalog_header_bar.dart';
+import '../widgets/catalog_top_announcement.dart';
+import '../widgets/catalog_title_header.dart';
+import '../widgets/catalog_hero_bento_card.dart';
+import '../widgets/catalog_voice_banner.dart';
+import '../widgets/catalog_form_fields.dart';
+import '../widgets/catalog_actions_footer.dart';
+import '../widgets/catalog_voice_hud.dart';
 
-/// Screen 7: AI Catalog (Visual grid, Listed on 3 marketplaces icons, Bulk actions)
-class CatalogScreen extends ConsumerWidget {
+/// Screen: AI Catalog (Modular widgets, custom AppColors theme, voice editing & multi-language support)
+class CatalogScreen extends ConsumerStatefulWidget {
   const CatalogScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final items = ref.watch(catalogProvider);
+  ConsumerState<CatalogScreen> createState() => _CatalogScreenState();
+}
 
+class _CatalogScreenState extends ConsumerState<CatalogScreen> {
+  bool _showVoiceHud = false;
+  String _activeVoiceFieldName = 'Field';
+
+  void _triggerVoiceHud(String fieldName) {
+    setState(() {
+      _activeVoiceFieldName = fieldName;
+      _showVoiceHud = true;
+    });
+  }
+
+  void _hideVoiceHud() {
+    setState(() {
+      _showVoiceHud = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
+      backgroundColor: AppColors.warmCream,
+      appBar: const CatalogHeaderBar(),
+      body: Stack(
         children: [
-          const WarliHeader(
-            title: 'My AI Catalog',
-            subtitle: 'Auto-cataloged with Llama 4 Maverick NLP',
-          ),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                return CustomCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(item.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 4),
-                      Text(CurrencyFormatter.formatRupee(item.price), style: const TextStyle(fontSize: 16, color: AppColors.forestGreen, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 8),
-                      Text(item.story, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: item.marketplaceListings.entries.map((e) {
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 8.0),
-                            child: Chip(
-                              label: Text(e.key),
-                              backgroundColor: e.value ? AppColors.forestGreen.withValues(alpha: 0.15) : AppColors.surfaceSubtle,
-                              avatar: Icon(e.value ? Icons.check : Icons.close, size: 14),
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ],
-                  ),
-                );
-              },
+          SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const CatalogTopAnnouncement(),
+                const SizedBox(height: 16),
+                const CatalogTitleHeader(),
+                const SizedBox(height: 16),
+                const CatalogHeroBentoCard(),
+                const SizedBox(height: 16),
+                CatalogVoiceBanner(
+                  onTapMic: () => _triggerVoiceHud('Voice Search / Edit'),
+                ),
+                const SizedBox(height: 16),
+                CatalogFormFields(
+                  onTriggerVoice: _triggerVoiceHud,
+                ),
+                const SizedBox(height: 24),
+                const CatalogActionsFooter(),
+                const SizedBox(height: 32),
+              ],
             ),
           ),
+
+          // Floating Voice HUD Feedback Overlay
+          if (_showVoiceHud)
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 20,
+              child: CatalogVoiceHud(
+                activeFieldName: _activeVoiceFieldName,
+                onClose: _hideVoiceHud,
+              ),
+            ),
         ],
       ),
     );

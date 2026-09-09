@@ -1,91 +1,78 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
-import 'package:shilpkar/shared/widgets/custom_button.dart';
-import 'package:shilpkar/shared/widgets/voice_mic_button.dart';
-import 'package:shilpkar/shared/widgets/warli_header.dart';
-import '../providers/add_product_provider.dart';
 
-/// Screen 5: Add Product (Mic card + Camera + Auto-form fill - Zero typing)
+import '../providers/add_product_provider.dart';
+import '../widgets/add_product_action_grid.dart';
+import '../widgets/add_product_camera_hero_card.dart';
+import '../widgets/add_product_floating_dock.dart';
+import '../widgets/add_product_guidance_banner.dart';
+import '../widgets/add_product_header_bar.dart';
+import '../widgets/add_product_live_voice_card.dart';
+import '../widgets/add_product_recent_crafts_section.dart';
+
+/// Screen 5: Add Product Screen for Shilpkaar (Voice-First Zero Typing Listing)
+/// Converted cleanly from HTML/CSS design into modular Flutter architecture.
+/// Displays the first phase initially, then reveals the Live Voice AI processing card when mic/speak is clicked.
 class AddProductScreen extends ConsumerWidget {
   const AddProductScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final input = ref.watch(addProductProvider);
+    final state = ref.watch(addProductProvider);
 
     return Scaffold(
-      body: Column(
-        children: [
-          const WarliHeader(
-            title: 'Add Product by Voice',
-            subtitle: 'Take a photo and speak to describe your product',
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
+      backgroundColor: AppColors.warmCream,
+      appBar: const AddProductHeaderBar(),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            SingleChildScrollView(
+              padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 76.0, bottom: 24.0),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  GestureDetector(
-                    onTap: () {
-                      ref.read(addProductProvider.notifier).setCapturedPhoto('sample_diya.jpg');
-                    },
-                    child: Container(
-                      height: 180,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: AppColors.surfaceWhite,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.terracotta, width: 2),
-                      ),
-                      child: input.imagePath.isEmpty
-                          ? const Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Icons.camera_alt, size: 48, color: AppColors.terracotta),
-                                SizedBox(height: 8),
-                                Text('Tap to Take Photo', style: TextStyle(fontWeight: FontWeight.bold)),
-                              ],
-                            )
-                          : const Center(
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.check_circle, color: AppColors.forestGreen, size: 32),
-                                  SizedBox(width: 8),
-                                  Text('Photo Captured cleanly', style: TextStyle(fontWeight: FontWeight.bold)),
-                                ],
-                              ),
-                            ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  VoiceMicButton(
-                    label: 'Speak Product Description',
-                    onPressed: () {
-                      ref.read(addProductProvider.notifier).setVoiceNote('Handcrafted terracotta diya set with 6 pieces');
-                    },
-                  ),
+                  // 1. Guidance / Vernacular Banner ("Zero Typing Listing")
+                  const AddProductGuidanceBanner(),
                   const SizedBox(height: 16),
-                  if (input.detectedVoiceDescription.isNotEmpty)
-                    Text(
-                      'Voice Note: "${input.detectedVoiceDescription}"',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+
+                  // 2. Giant Primary Camera Hero Action Card ("TAKE PHOTO")
+                  const AddProductCameraHeroCard(),
+                  const SizedBox(height: 16),
+
+                  // 3. Secondary Actions: 2-Card Grid (Gallery & Speak Details)
+                  const AddProductActionGrid(),
+                  const SizedBox(height: 20),
+
+                  // 4. Live Voice AI Processing Card (Revealed when Mic / Speak Details is clicked)
+                  AnimatedCrossFade(
+                    firstChild: const SizedBox.shrink(),
+                    secondChild: const Column(
+                      children: [
+                        AddProductLiveVoiceCard(),
+                        SizedBox(height: 20),
+                      ],
                     ),
-                  const Spacer(),
-                  CustomButton(
-                    label: 'Process in AI Studio',
-                    onPressed: () {
-                      context.push('/ai-studio');
-                    },
+                    crossFadeState: state.isListening ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                    duration: const Duration(milliseconds: 350),
                   ),
+
+                  // 5. Recently Added Crafts Section
+                  const AddProductRecentCraftsSection(),
+                  const SizedBox(height: 16),
                 ],
               ),
             ),
-          ),
-        ],
+
+            // Top Floating Voice Action Dock ("Tap & Speak / Save Draft")
+            const Positioned(
+              top: 12,
+              left: 20,
+              right: 20,
+              child: AddProductFloatingDock(),
+            ),
+          ],
+        ),
       ),
     );
   }

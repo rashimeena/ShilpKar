@@ -1,21 +1,53 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shilpkar/features/buyer_match/data/models/buyer_match_deal.dart';
 
-final buyerMatchProvider = Provider<List<BuyerMatchDeal>>((ref) {
-  return [
-    BuyerMatchDeal(
-      buyerName: 'Crafts of Bharat',
-      city: 'Delhi',
-      requiredQuantity: 200,
-      matchPercentage: 92.0,
-      productRequested: 'Meenakari Clay Diya Sets',
-    ),
-    BuyerMatchDeal(
-      buyerName: 'Heritage Huts Emporium',
-      city: 'Mumbai',
-      requiredQuantity: 500,
-      matchPercentage: 88.0,
-      productRequested: 'Terracotta Festive Kalash',
-    ),
-  ];
+class BuyerMatchState {
+  final bool isListeningAudio;
+  final bool isQuoteSentCraftsOfBharat;
+  final bool isQuoteSending;
+  final String aiInsightText;
+
+  BuyerMatchState({
+    this.isListeningAudio = false,
+    this.isQuoteSentCraftsOfBharat = false,
+    this.isQuoteSending = false,
+    this.aiInsightText =
+        'Terracotta festive demand is spiking 3x over last quarter driven by upcoming Diwali festivities.',
+  });
+
+  BuyerMatchState copyWith({
+    bool? isListeningAudio,
+    bool? isQuoteSentCraftsOfBharat,
+    bool? isQuoteSending,
+    String? aiInsightText,
+  }) {
+    return BuyerMatchState(
+      isListeningAudio: isListeningAudio ?? this.isListeningAudio,
+      isQuoteSentCraftsOfBharat:
+          isQuoteSentCraftsOfBharat ?? this.isQuoteSentCraftsOfBharat,
+      isQuoteSending: isQuoteSending ?? this.isQuoteSending,
+      aiInsightText: aiInsightText ?? this.aiInsightText,
+    );
+  }
+}
+
+class BuyerMatchNotifier extends StateNotifier<BuyerMatchState> {
+  BuyerMatchNotifier() : super(BuyerMatchState());
+
+  void toggleAudioListen() {
+    state = state.copyWith(isListeningAudio: !state.isListeningAudio);
+  }
+
+  Future<void> sendQuote() async {
+    state = state.copyWith(isQuoteSending: true);
+    await Future.delayed(const Duration(milliseconds: 1000));
+    state = state.copyWith(
+      isQuoteSending: false,
+      isQuoteSentCraftsOfBharat: true,
+    );
+  }
+}
+
+final buyerMatchProvider =
+    StateNotifierProvider<BuyerMatchNotifier, BuyerMatchState>((ref) {
+  return BuyerMatchNotifier();
 });
