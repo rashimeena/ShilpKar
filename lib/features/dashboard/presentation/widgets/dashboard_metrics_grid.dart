@@ -93,9 +93,24 @@ class DashboardMetricsGrid extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.surfaceSubtle,
+        color: AppColors.surfaceWhite,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.surfaceSubtle),
+        boxShadow: [
+          // Ambient large shadow
+          BoxShadow(
+            color: AppColors.deepRust.withValues(alpha: 0.10),
+            blurRadius: 16,
+            spreadRadius: 0,
+            offset: const Offset(0, 6),
+          ),
+          // Tight contact shadow for depth
+          BoxShadow(
+            color: AppColors.deepBronze.withValues(alpha: 0.08),
+            blurRadius: 4,
+            spreadRadius: 0,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

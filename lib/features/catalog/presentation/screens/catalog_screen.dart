@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
-import '../widgets/catalog_header_bar.dart';
+import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 import '../widgets/catalog_top_announcement.dart';
 import '../widgets/catalog_title_header.dart';
 import '../widgets/catalog_hero_bento_card.dart';
@@ -39,7 +39,10 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const CatalogHeaderBar(),
+      appBar: const ShilpkaarTopBar(
+        screenLabel: 'Products',
+        subtitle: 'AI-Powered Catalog Manager',
+      ),
       body: Stack(
         children: [
           SingleChildScrollView(

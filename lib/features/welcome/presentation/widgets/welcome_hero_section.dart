@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 
+/// Hero Illustration & Main Tagline for Welcome Screen
 class WelcomeHeroSection extends StatelessWidget {
   const WelcomeHeroSection({super.key});
 
@@ -8,117 +9,84 @@ class WelcomeHeroSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // Hero Photography Card
+        // Artisan Illustration Card
         Container(
           width: double.infinity,
+          height: 165,
           decoration: BoxDecoration(
-            color: AppColors.surfaceWhite,
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
-                blurRadius: 12,
+                color: AppColors.deepRust.withValues(alpha: 0.12),
+                blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
             ],
           ),
-          padding: const EdgeInsets.all(8),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: AspectRatio(
-              aspectRatio: 4 / 3,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.network(
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuBkd0H06IjmS6qQwMJLNEbAx7ZGZd-Zhgz0j9xMXCyjVRHhrip4QLb4hvR1tDJ-LTNtwGSo_F3_OzsBvoXpvdto-7mEpNC8-rhTcQP0WFCuElAtB7gmax209HmIwSca-JgiPH85M05l6fk3pf0kyNEO6QMebidDKqA0nXICIlaGTn6pVYQQR4NwHl-_k-yulbGBaDmSIqQEJd-KhKrNqGGewv8lkemNCCD8FivroIdoMpWGlIAeF0lu',
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => Container(
-                      color: AppColors.warmSand,
-                      child: const Center(
-                        child: Icon(Icons.brush_outlined, size: 64, color: AppColors.deepRust),
-                      ),
+            borderRadius: BorderRadius.circular(16),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(
+                  'assets/images/artisans_illustration.jpg',
+                  fit: BoxFit.cover,
+                  alignment: const Alignment(0, 0.1),
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    color: AppColors.warmSand,
+                    child: const Center(
+                      child: Icon(Icons.brush, size: 48, color: AppColors.deepRust),
                     ),
                   ),
-                  // Earthen Glow Scrim Gradient
-                  Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                        colors: [
-                          AppColors.deepRust.withValues(alpha: 0.75),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
-                  ),
-                  // Floating badges
-                  Positioned(
-                    bottom: 12,
-                    left: 12,
-                    right: 12,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.deepBronze.withValues(alpha: 0.85),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: const Row(
-                            children: [
-                              Icon(Icons.local_florist, size: 14, color: AppColors.warmSand),
-                              SizedBox(width: 4),
-                              Text(
-                                'Heritage Honor',
-                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.warmSand),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.warmTerracotta.withValues(alpha: 0.85),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: const Text(
-                            '100% Artisan Benefit',
-                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.surfaceWhite),
-                          ),
-                        ),
+                ),
+                // Soft bottom vignette shadow
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.2),
                       ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
-        const SizedBox(height: 16),
-        // Cultural Value Proposition
+        const SizedBox(height: 10),
+
+        // Headline
         const Text(
-          'Digitize Your Art',
+          'Apni Kala ko Digital Banao',
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
+            fontSize: 21,
+            fontWeight: FontWeight.w800,
             color: AppColors.deepRust,
-            height: 1.2,
+            letterSpacing: 0.2,
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 3),
+
+        // Subtitle (1-2 size smaller: 10.5)
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.0),
           child: Text(
-            'Take your craft from your hands to the digital marketplace.',
+            'Voice-enabled marketplace for local artisans.\nList products & sell across marketplaces easily.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 14, color: AppColors.deepBronze),
+            style: TextStyle(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w400,
+              color: AppColors.deepBronze,
+              height: 1.35,
+            ),
           ),
         ),
       ],
     );
   }
 }
+

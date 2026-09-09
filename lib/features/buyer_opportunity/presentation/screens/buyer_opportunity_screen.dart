@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 import '../providers/buyer_opportunity_provider.dart';
-import '../widgets/opportunity_header_bar.dart';
 import '../widgets/opportunity_match_banner.dart';
 import '../widgets/opportunity_buyer_profile_card.dart';
 import '../widgets/opportunity_order_details_card.dart';
@@ -21,7 +21,10 @@ class BuyerOpportunityScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const OpportunityHeaderBar(),
+      appBar: const ShilpkaarTopBar(
+        screenLabel: 'Opportunity',
+        subtitle: 'Buyer Quote & Deal Details',
+      ),
       body: Stack(
         children: [
           SingleChildScrollView(

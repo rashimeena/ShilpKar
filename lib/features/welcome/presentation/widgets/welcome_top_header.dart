@@ -1,121 +1,142 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 
+/// Top Ornate Header for Welcome Screen — deep maroon gradient with gold emblem.
 class WelcomeTopHeader extends StatelessWidget {
   const WelcomeTopHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Top Block Print Ornament Motif
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.deepBronze, shape: BoxShape.circle)),
-            const SizedBox(width: 6),
-            Container(width: 32, height: 2, decoration: BoxDecoration(color: AppColors.deepBronze, borderRadius: BorderRadius.circular(2))),
-            const SizedBox(width: 6),
-            const Icon(Icons.filter_vintage, size: 16, color: AppColors.deepRust),
-            const SizedBox(width: 6),
-            Container(width: 32, height: 2, decoration: BoxDecoration(color: AppColors.deepBronze, borderRadius: BorderRadius.circular(2))),
-            const SizedBox(width: 6),
-            Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.deepBronze, shape: BoxShape.circle)),
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF3D1208), // Dark maroon
+            Color(0xFF6B2615), // Rich deep rust
           ],
         ),
-        const SizedBox(height: 12),
-        // Logo emblem & India badge
-        Stack(
-          clipBehavior: Clip.none,
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Column(
           children: [
-            Container(
-              width: 72,
-              height: 72,
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceWhite,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: ClipOval(
-                child: Image.network(
-                  'https://lh3.googleusercontent.com/aida/AEtjO1Xc65txN__fHjLtwstsmScOYTIUTThOej49Mh1sfCYwUBeMNAei62ke99g57lww7eLkExPCHVqUCSotNqd238en6zQ5UoqLKlsgWW8IDa9N_PnlcZMdjWqBSGdxGurHyWAk5BdzmzzdxsxD65Mrr09uHPxVEWUIX0fZVf-lVQ0TMkjFfEcHDjTcQu6jqTxYoPvjZLXN-RU7j769AbsyXjS4nm6jDKSHbq81HECmVAvRn3Hpd0vaUkQ5jWk',
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => const Icon(Icons.palette, size: 36, color: AppColors.deepRust),
-                ),
-              ),
-            ),
-            Positioned(
-              bottom: -4,
-              right: -4,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: AppColors.warmSand,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
-                      blurRadius: 4,
+            const SizedBox(height: 16),
+            // Row 1: Circular Pot Emblem + Brand Title ("शिल्पkaar") aligned in 1 centered row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // Circular clay pot emblem
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: AppColors.warmSand.withValues(alpha: 0.2),
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: AppColors.warmSand,
+                      width: 1.8,
                     ),
-                  ],
-                ),
-                child: const Text(
-                  'India',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.deepBronze,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.15),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: const Center(
+                    child: Icon(
+                      Icons.soup_kitchen_outlined,
+                      color: AppColors.warmSand,
+                      size: 24,
+                    ),
                   ),
                 ),
+                const SizedBox(width: 10),
+
+                // Brand Title Text
+                RichText(
+                  textAlign: TextAlign.center,
+                  text: const TextSpan(
+                    style: TextStyle(
+                      fontFamily: 'serif',
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.warmCream,
+                      letterSpacing: 0.3,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: 'शिल्प',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.warmSand,
+                        ),
+                      ),
+                      TextSpan(
+                        text: 'kaar',
+                        style: TextStyle(
+                          fontSize: 29,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.surfaceWhite,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+
+            // Subtitle centered underneath logo & brand name row
+            Text(
+              'Artisan Business Manager',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: AppColors.warmCream.withValues(alpha: 0.85),
+                letterSpacing: 0.6,
               ),
+            ),
+            const SizedBox(height: 12),
+
+            // Decorative bottom border trim line
+            CustomPaint(
+              size: const Size(double.infinity, 8),
+              painter: _HeaderBorderPainter(),
             ),
           ],
         ),
-        const SizedBox(height: 12),
-        // App Name Title
-        RichText(
-          text: const TextSpan(
-            style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: AppColors.deepRust),
-            children: [
-              TextSpan(text: 'Shilp'),
-              TextSpan(text: 'Kaar', style: TextStyle(color: AppColors.warmTerracotta)),
-            ],
-          ),
-        ),
-        const SizedBox(height: 2),
-        const Text(
-          'Artisan Business Manager',
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.deepBronze),
-        ),
-        const SizedBox(height: 8),
-        // Verified Badge
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          decoration: BoxDecoration(
-            color: AppColors.surfaceSubtle,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.warmSand),
-          ),
-          child: const Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.verified, size: 16, color: AppColors.deepRust),
-              SizedBox(width: 4),
-              Text(
-                'Digital Ledger & Store',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.deepBronze),
-              ),
-            ],
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
+
+/// Custom painter to draw traditional geometric arch trim across bottom of header
+class _HeaderBorderPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = AppColors.warmSand.withValues(alpha: 0.35)
+      ..strokeWidth = 1.2
+      ..style = PaintingStyle.stroke;
+
+    final path = Path();
+    double step = 16.0;
+    for (double x = 0; x < size.width; x += step) {
+      path.moveTo(x, size.height);
+      path.lineTo(x + step / 2, size.height - 5);
+      path.lineTo(x + step, size.height);
+    }
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 import '../providers/dashboard_provider.dart';
 
+/// Hero voice card: "Bolke List Karo" — centered mic button with texture background.
+/// Matches the reference homescreen design.
 class DashboardHeroVoiceCard extends ConsumerWidget {
   const DashboardHeroVoiceCard({super.key});
 
@@ -11,131 +13,135 @@ class DashboardHeroVoiceCard extends ConsumerWidget {
     final state = ref.watch(dashboardProvider);
     final isRecording = state.isVoiceRecording;
 
-    return Container(
+    return SizedBox(
       width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: AppColors.deepRust,
+      child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.deepRust.withValues(alpha: 0.3),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.deepBronze.withValues(alpha: 0.8),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.graphic_eq, size: 14, color: AppColors.warmSand),
-                    SizedBox(width: 4),
-                    Text(
-                      'VOICE FIRST • EASY LISTING',
-                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.warmSand, letterSpacing: 0.5),
-                    ),
-                  ],
-                ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            // ── Artisan texture background ──
+            Positioned.fill(
+              child: Image.asset(
+                'assets/images/artisan_texture.jpg',
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, _) => Container(color: AppColors.deepRust),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceWhite.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.circle, size: 6, color: AppColors.warmTerracotta),
-                    SizedBox(width: 4),
-                    Text(
-                      'English Active',
-                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.warmSand),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          const Text(
-            'List by Voice',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.warmSand),
-          ),
-          const SizedBox(height: 2),
-          const Text(
-            'Tap or speak to list your product via voice • No typing required',
-            style: TextStyle(fontSize: 13, color: AppColors.warmCream),
-          ),
-          const SizedBox(height: 14),
-
-          // Interactive Voice Launch Bar
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceWhite.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(30),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Row(
-                      children: List.generate(4, (index) {
-                        return Container(
-                          margin: const EdgeInsets.only(right: 3),
-                          width: 3,
-                          height: (index + 1) * 5.0,
-                          decoration: BoxDecoration(
-                            color: isRecording ? AppColors.error : AppColors.warmTerracotta,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        );
-                      }),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      isRecording ? '"Listening voice note..."' : '"Add new clay diya for ₹850..."',
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.warmSand),
-                    ),
-                  ],
-                ),
-                GestureDetector(
-                  onTap: () {
-                    ref.read(dashboardProvider.notifier).toggleVoiceRecording();
-                  },
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: isRecording ? AppColors.error : AppColors.warmTerracotta,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.2),
-                          blurRadius: 6,
-                        ),
-                      ],
-                    ),
-                    child: const Icon(Icons.mic, color: AppColors.surfaceWhite, size: 24),
+            // ── Dark overlay to deepen the background ──
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0xCC772F1A), // deepRust 80%
+                      Color(0xEE3D1A0A), // very dark rust 93%
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
-        ],
+            // ── Content ──
+            SizedBox(
+              width: double.infinity,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Mic button — large centered
+                    GestureDetector(
+                      onTap: () {
+                        ref.read(dashboardProvider.notifier).toggleVoiceRecording();
+                      },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        width: 72,
+                        height: 72,
+                        decoration: BoxDecoration(
+                          color: isRecording ? AppColors.error : AppColors.warmTerracotta,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: (isRecording ? AppColors.error : AppColors.warmTerracotta)
+                                  .withValues(alpha: 0.45),
+                              blurRadius: 20,
+                              spreadRadius: 4,
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          isRecording ? Icons.stop : Icons.mic,
+                          color: AppColors.surfaceWhite,
+                          size: 34,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Bold title
+                    Text(
+                      isRecording ? 'सुन रहा हूँ...' : 'Bolke List Karo',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.warmSand,
+                        letterSpacing: 0.3,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+
+                    // Subtitle
+                    Text(
+                      isRecording
+                          ? 'Listening... please speak'
+                          : 'बोलके लिस्ट करो • Tap or say to list your product via voice',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.warmCream.withValues(alpha: 0.85),
+                        fontWeight: FontWeight.w400,
+                        height: 1.4,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Waveform indicator shown only while recording
+                    if (isRecording) _WaveformRow(),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
+
+/// Animated-style waveform bars shown while recording.
+class _WaveformRow extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(9, (i) {
+        final heights = [10.0, 18.0, 26.0, 20.0, 32.0, 20.0, 26.0, 18.0, 10.0];
+        return Container(
+          margin: const EdgeInsets.symmetric(horizontal: 3),
+          width: 4,
+          height: heights[i],
+          decoration: BoxDecoration(
+            color: AppColors.warmTerracotta.withValues(alpha: 0.8),
+            borderRadius: BorderRadius.circular(4),
+          ),
+        );
+      }),
+    );
+  }
+}
+

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
-import '../widgets/buyer_match_header_bar.dart';
+import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 import '../widgets/buyer_match_title_banner.dart';
 import '../widgets/buyer_match_ai_insight_card.dart';
 import '../widgets/buyer_match_high_demand_section.dart';
@@ -17,7 +17,10 @@ class BuyerMatchScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const BuyerMatchHeaderBar(),
+      appBar: const ShilpkaarTopBar(
+        screenLabel: 'Markets',
+        subtitle: 'Buyer Match & Demand Insights',
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Column(

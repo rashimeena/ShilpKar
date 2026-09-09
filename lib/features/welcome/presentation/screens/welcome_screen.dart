@@ -8,7 +8,7 @@ import '../widgets/welcome_philosophy_card.dart';
 import '../widgets/welcome_top_header.dart';
 
 /// Main Welcome Screen for ShilpKaar (Voice-First Artisan OS)
-/// Converted cleanly into modular Flutter architecture in English.
+/// Upgraded to match reference design: Ornate Header, Artisan Illustration, 3 USP cards & Language Footer.
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
@@ -16,82 +16,94 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
+      body: Stack(
+        children: [
+          // Subtle artisan texture background canvas
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.06,
+              child: Image.asset(
+                'assets/images/artisan_texture.jpg',
+                fit: BoxFit.cover,
+                repeat: ImageRepeat.repeat,
+                errorBuilder: (context, error, _) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+
+          // Main vertical layout
+          Column(
             children: [
-              // 1. Top Emblem & Brand Header
+              // 1. Ornate Header Banner
               const WelcomeTopHeader(),
-              const SizedBox(height: 20),
 
-              // 2. Hero Photography & Value Proposition
-              const WelcomeHeroSection(),
-              const SizedBox(height: 20),
+              // 2. Body Content (Fits cleanly on mobile screen)
+              Expanded(
+                child: SafeArea(
+                  top: false,
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                    child: Column(
+                      children: [
+                        // 2. Hero Artisan Illustration & Tagline
+                        const WelcomeHeroSection(),
+                        const SizedBox(height: 12),
 
-              // 3. Core Philosophy Card (Voice-First 3 Steps)
-              const WelcomePhilosophyCard(),
-              const SizedBox(height: 24),
+                        // 3. 3 Key USP Feature Cards
+                        const WelcomePhilosophyCard(),
+                        const SizedBox(height: 16),
 
-              // 4. Primary CTA Action Button
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.warmTerracotta,
-                    foregroundColor: AppColors.surfaceWhite,
-                    elevation: 4,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                  ),
-                  onPressed: () {
-                    context.push('/aadhaar-auth');
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Row(
-                        children: [
-                          Icon(Icons.arrow_forward, size: 24),
-                          SizedBox(width: 10),
-                          Text(
-                            'Get Started',
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                          ),
-                        ],
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceWhite.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: const Row(
-                          children: [
-                            Text(
-                              'Continue',
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.surfaceWhite),
+                        // 4. Primary CTA Action Button ("Shuru Karein / Get Started")
+                        SizedBox(
+                          width: double.infinity,
+                          height: 52,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.warmTerracotta,
+                              foregroundColor: AppColors.surfaceWhite,
+                              elevation: 4,
+                              shadowColor: AppColors.warmTerracotta.withValues(alpha: 0.4),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              padding: const EdgeInsets.symmetric(horizontal: 20),
                             ),
-                            Icon(Icons.chevron_right, size: 16, color: AppColors.surfaceWhite),
-                          ],
+                            onPressed: () {
+                              context.push('/aadhaar-auth');
+                            },
+                            child: const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'Shuru Karein',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.surfaceWhite,
+                                    letterSpacing: 0.5,
+                                  ),
+                                ),
+                                SizedBox(width: 8),
+                                Icon(Icons.arrow_forward_rounded, size: 22),
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 12),
+
+                        // 5. Footer (Login link & Language pills)
+                        const WelcomeFooterNote(),
+                      ],
+                    ),
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
-
-              // 5. Micro-Trust Footer Note & Decorative Dots
-              const WelcomeFooterNote(),
             ],
           ),
-        ),
+        ],
       ),
     );
   }
 }
+

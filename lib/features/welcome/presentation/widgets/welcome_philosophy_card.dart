@@ -1,141 +1,127 @@
 import 'package:flutter/material.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
 
+/// 3 Key Value Propositions / USP Cards matching the reference design.
 class WelcomePhilosophyCard extends StatelessWidget {
   const WelcomePhilosophyCard({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return Column(
+      children: [
+        // Card 1: Voice Se List Karo
+        _UspCard(
+          icon: Icons.mic,
+          iconBgColor: AppColors.warmTerracotta,
+          title: 'Voice Se List Karo',
+          subtitle: 'Just speak to add your products in seconds',
+        ),
+        const SizedBox(height: 10),
+
+        // Card 2: Ek Baar List Karo • Har Marketplace Par Becho
+        _UspCard(
+          icon: Icons.link,
+          iconBgColor: AppColors.deepRust,
+          title: 'Ek Baar List Karo • Har Marketplace Par Becho',
+          subtitle: 'Connect to Amazon, Flipkart, Meesho & more instantly',
+        ),
+        const SizedBox(height: 10),
+
+        // Card 3: Apna Business Badhao
+        _UspCard(
+          icon: Icons.trending_up,
+          iconBgColor: const Color(0xFFD97706),
+          title: 'Apna Business Badhao',
+          subtitle: 'Track orders, earnings and grow your sales',
+        ),
+      ],
+    );
+  }
+}
+
+/// Single USP Card item
+class _UspCard extends StatelessWidget {
+  final IconData icon;
+  final Color iconBgColor;
+  final String title;
+  final String subtitle;
+
+  const _UspCard({
+    required this.icon,
+    required this.iconBgColor,
+    required this.title,
+    required this.subtitle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surfaceWhite,
+        color: AppColors.warmCream,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppColors.warmSand.withValues(alpha: 0.5),
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: AppColors.deepRust.withValues(alpha: 0.05),
             blurRadius: 8,
-            offset: const Offset(0, 2),
+            offset: const Offset(0, 3),
           ),
         ],
       ),
-      child: Column(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Row(
-                children: [
-                  Icon(Icons.handshake_outlined, size: 18, color: AppColors.deepBronze),
-                  SizedBox(width: 4),
-                  Text(
-                    'SIMPLE BUSINESS SYSTEM',
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.deepBronze, letterSpacing: 0.5),
-                  ),
-                ],
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: AppColors.warmSand.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.auto_awesome, size: 12, color: AppColors.deepRust),
-                    SizedBox(width: 3),
-                    Text(
-                      'Voice-First',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.deepRust),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          // 3-Step Strip
-          Row(
-            children: [
-              // Step 1: Photo
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceSubtle,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Column(
-                    children: [
-                      Icon(Icons.photo_camera, size: 22, color: AppColors.deepBronze),
-                      SizedBox(height: 6),
-                      Text('Photo', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              // Step 2: Voice (Highlighted Pill)
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.deepRust,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.deepRust.withValues(alpha: 0.3),
-                        blurRadius: 6,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: const Column(
-                    children: [
-                      Icon(Icons.mic, size: 22, color: AppColors.warmSand),
-                      SizedBox(height: 6),
-                      Text('Voice', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.surfaceWhite)),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              // Step 3: Sell
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceSubtle,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Column(
-                    children: [
-                      Icon(Icons.payments_outlined, size: 22, color: AppColors.deepBronze),
-                      SizedBox(height: 6),
-                      Text('Sell', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.deepBronze)),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          // Audio Prompt Callout
+          // Icon in colored circle
           Container(
-            padding: const EdgeInsets.all(10),
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
-              color: AppColors.warmCream,
-              borderRadius: BorderRadius.circular(10),
+              color: iconBgColor,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: iconBgColor.withValues(alpha: 0.3),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
-            child: const Row(
+            child: Icon(
+              icon,
+              color: AppColors.surfaceWhite,
+              size: 22,
+            ),
+          ),
+          const SizedBox(width: 12),
+
+          // Title & Subtitle text
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.volume_up, size: 20, color: AppColors.deepRust),
-                SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    '"Added one red clay pot for ₹450"',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.deepBronze),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.deepRust,
+                    height: 1.25,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.deepBronze.withValues(alpha: 0.85),
+                    height: 1.2,
                   ),
                 ),
               ],
@@ -146,3 +132,4 @@ class WelcomePhilosophyCard extends StatelessWidget {
     );
   }
 }
+

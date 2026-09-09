@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
-import '../widgets/product_details_header_bar.dart';
+import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 import '../widgets/product_spotlight_banner.dart';
 import '../widgets/product_tactile_metric_strip.dart';
 import '../widgets/product_ai_advisor_card.dart';
@@ -16,7 +16,14 @@ class ProductDetailsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const ProductDetailsHeaderBar(),
+      appBar: ShilpkaarTopBar(
+        screenLabel: 'Product',
+        subtitle: 'Craft Details & Marketplace Sync',
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new, size: 18, color: AppColors.deepBronze),
+          onPressed: () => Navigator.maybePop(context),
+        ),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Column(

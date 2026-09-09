@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 
 import '../providers/add_product_provider.dart';
 import '../widgets/add_product_action_grid.dart';
 import '../widgets/add_product_camera_hero_card.dart';
 import '../widgets/add_product_floating_dock.dart';
 import '../widgets/add_product_guidance_banner.dart';
-import '../widgets/add_product_header_bar.dart';
+
 import '../widgets/add_product_live_voice_card.dart';
 import '../widgets/add_product_recent_crafts_section.dart';
 
@@ -23,7 +24,10 @@ class AddProductScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const AddProductHeaderBar(),
+      appBar: const ShilpkaarTopBar(
+        screenLabel: 'Add',
+        subtitle: 'Zero-Typing Voice Product Listing',
+      ),
       body: SafeArea(
         child: Stack(
           children: [

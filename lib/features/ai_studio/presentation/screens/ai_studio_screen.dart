@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 
 import '../widgets/ai_studio_actions_section.dart';
 import '../widgets/ai_studio_before_after_slider.dart';
 import '../widgets/ai_studio_bg_selector.dart';
-import '../widgets/ai_studio_header_bar.dart';
+
 import '../widgets/ai_studio_improvements_card.dart';
 import '../widgets/ai_studio_tip_banner.dart';
 import '../widgets/ai_studio_top_badges.dart';
@@ -20,7 +21,10 @@ class AiStudioScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const AiStudioHeaderBar(),
+      appBar: const ShilpkaarTopBar(
+        screenLabel: 'Studio',
+        subtitle: 'AI Product Photo Enhancer',
+      ),
       body: const SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),

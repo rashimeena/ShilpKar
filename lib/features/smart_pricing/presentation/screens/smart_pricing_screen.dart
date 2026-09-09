@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 import '../providers/smart_pricing_provider.dart';
-import '../widgets/pricing_header_bar.dart';
 import '../widgets/pricing_top_banner.dart';
 import '../widgets/pricing_product_highlight_card.dart';
 import '../widgets/pricing_market_gauge_card.dart';
@@ -22,7 +22,10 @@ class SmartPricingScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const PricingHeaderBar(),
+      appBar: const ShilpkaarTopBar(
+        screenLabel: 'Pricing',
+        subtitle: 'Smart AI Price Optimizer',
+      ),
       body: Stack(
         children: [
           SingleChildScrollView(

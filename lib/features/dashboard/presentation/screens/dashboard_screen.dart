@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shilpkar/core/constants/app_colors.dart';
+import 'package:shilpkar/shared/widgets/shilpkaar_top_bar.dart';
 
 import '../providers/dashboard_provider.dart';
 import '../widgets/dashboard_greeting_bar.dart';
@@ -9,10 +10,10 @@ import '../widgets/dashboard_marketplaces_section.dart';
 import '../widgets/dashboard_metrics_grid.dart';
 import '../widgets/dashboard_products_section.dart';
 import '../widgets/dashboard_quick_tip_banner.dart';
-import '../widgets/dashboard_top_header.dart';
+
 
 /// Screen 4: Home Dashboard for Shilpkaar (Voice-First Artisan OS)
-/// Converted cleanly from HTML/CSS design into modular Flutter architecture.
+/// Background: artisan texture tiled subtly across warm cream canvas.
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
@@ -22,39 +23,66 @@ class DashboardScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.warmCream,
-      appBar: const DashboardTopHeader(),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 1. Greeting Header ("Welcome, Rajesh! 🙏")
-              DashboardGreetingBar(artisanName: state.artisanName),
-              const SizedBox(height: 20),
+      appBar: const ShilpkaarTopBar(
+        screenLabel: 'Home',
+        subtitle: 'Artisan Business Manager',
+      ),
 
-              // 2. Hero Voice Card ("List by Voice")
-              const DashboardHeroVoiceCard(),
-              const SizedBox(height: 20),
-
-              // 3. Business Metrics 3-Column Grid (Orders, Earnings, Stores)
-              const DashboardMetricsGrid(),
-              const SizedBox(height: 24),
-
-              // 4. Artisan Products Section (Your Products)
-              const DashboardProductsSection(),
-              const SizedBox(height: 24),
-
-              // 5. Marketplace Connections (Amazon, Flipkart, Meesho)
-              const DashboardMarketplacesSection(),
-              const SizedBox(height: 24),
-
-              // 6. Artisan Voice Quick Tip Banner
-              const DashboardQuickTipBanner(),
-              const SizedBox(height: 24),
-            ],
+      body: Stack(
+        children: [
+          // ── Full-screen artisan texture background (very subtle) ──
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.07,
+              child: Image.asset(
+                'assets/images/artisan_texture.jpg',
+                fit: BoxFit.cover,
+                repeat: ImageRepeat.repeat,
+                errorBuilder: (context, error, _) => const SizedBox.shrink(),
+              ),
+            ),
           ),
-        ),
+
+          // ── Scrollable content ──
+          SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(
+                left: 16.0,
+                right: 16.0,
+                top: 16.0,
+                bottom: 24.0,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // 1. Greeting Card (नमस्ते, राजेश!)
+                  DashboardGreetingBar(artisanName: state.artisanName),
+                  const SizedBox(height: 16),
+
+                  // 2. Hero Voice Card (Bolke List Karo)
+                  const DashboardHeroVoiceCard(),
+                  const SizedBox(height: 20),
+
+                  // 3. Business Metrics 3-Column Grid (Orders, Earnings, Stores)
+                  const DashboardMetricsGrid(),
+                  const SizedBox(height: 24),
+
+                  // 4. Artisan Products Section (Your Products)
+                  const DashboardProductsSection(),
+                  const SizedBox(height: 24),
+
+                  // 5. Marketplace Connections (Amazon, Flipkart, Meesho)
+                  const DashboardMarketplacesSection(),
+                  const SizedBox(height: 24),
+
+                  // 6. Quick Tip Banner
+                  const DashboardQuickTipBanner(),
+                  const SizedBox(height: 16),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
